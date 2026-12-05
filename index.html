@@ -738,13 +738,13 @@
         </div>
       </div>
 
-      <!-- 2. Ask & Talk with Noor Gemini Assistant (English UI + Bangla & English Voice/Chat + Research) -->
+      <!-- 2. Gemini-Style Chat, Food Photo Scanner, Voice Mic & Research -->
       <div class="bg-white rounded-3xl p-4 sm:p-5 border border-blush-200 shadow-card space-y-3.5 overflow-hidden">
         <div class="flex items-start justify-between gap-2">
           <div class="min-w-0">
-            <h3 class="text-sm sm:text-base font-extrabold text-rosewood">Ask or Speak with Noor (Gemini)</h3>
+            <h3 class="text-sm sm:text-base font-extrabold text-rosewood">Ask Gemini (Photo, Voice &amp; Research)</h3>
             <p class="text-xs text-warmmuted leading-snug mt-0.5">
-              Ask any question, research foods or health topics, or share physical feedback—type or use the mic in English or Bangla.
+              Tap <strong>+</strong> to upload a food photo for instant calorie &amp; health analysis, or type/speak in English or Bangla.
             </p>
           </div>
           <select id="noorVoiceLang" aria-label="Voice input language"
@@ -770,19 +770,39 @@
           </button>
         </div>
 
-        <!-- Contained Input + Mic + Send Bar -->
+        <!-- Attached Image Preview Strip -->
+        <div id="noorAttachmentPreview" class="hidden items-center justify-between gap-3 p-2.5 rounded-2xl bg-blush-50 border border-blush-200">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <img id="noorAttachmentThumb" src="" alt="Attached food preview" class="w-12 h-12 rounded-xl object-cover border border-blush-200 shrink-0" />
+            <div class="min-w-0">
+              <p id="noorAttachmentName" class="text-xs font-bold text-rosewood truncate">Food photo attached</p>
+              <p class="text-[11px] text-warmmuted truncate">Gemini will inspect this image for food &amp; calories</p>
+            </div>
+          </div>
+          <button type="button" onclick="clearNoorAttachment()" aria-label="Remove image"
+            class="px-2.5 py-1 rounded-xl bg-white hover:bg-blush-100 border border-blush-200 text-xs font-bold text-blush-700 cursor-pointer shrink-0">
+            ✕ Remove
+          </button>
+        </div>
+
+        <!-- Gemini-Style Composer Bar: [+]  [Input]  [Mic]  [Submit] -->
         <form onsubmit="handleFoodScanQuery(event)" class="w-full space-y-2">
-          <div class="flex items-center gap-1.5 w-full min-w-0">
-            <input type="text" id="aiFoodQueryInput" required
-              placeholder="Type or speak a question, food, or health update..."
-              class="flex-1 min-w-0 rounded-2xl bg-blush-50/80 border border-blush-200 focus:bg-white focus:border-blush-400 focus:outline-none px-3.5 py-2.5 text-xs sm:text-sm text-rosewood" />
-            <button type="button" id="noorMicBtn" onclick="toggleNoorVoiceInput()" title="Speak with Noor AI" aria-label="Speak with Noor AI"
-              class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-cookie-100 hover:bg-cookie-200 border border-cookie-300 text-rosewood flex items-center justify-center text-base font-bold transition cursor-pointer shrink-0">
+          <input type="file" id="noorImageInput" accept="image/*" capture="environment" onchange="handleNoorImageSelect(event)" class="hidden" />
+          <div class="flex items-center gap-1.5 w-full min-w-0 bg-blush-50/70 p-1.5 rounded-3xl border border-blush-200 focus-within:bg-white focus-within:border-blush-400 transition">
+            <button type="button" id="noorPlusBtn" onclick="triggerNoorImageUpload()" title="Attach food photo" aria-label="Attach food photo"
+              class="w-10 h-10 rounded-full bg-white hover:bg-blush-100 border border-blush-200 text-rosewood flex items-center justify-center text-lg font-extrabold transition cursor-pointer shrink-0">
+              +
+            </button>
+            <input type="text" id="aiFoodQueryInput"
+              placeholder="Ask about this food, calories, or anything..."
+              class="flex-1 min-w-0 bg-transparent focus:outline-none px-2 py-2 text-xs sm:text-sm text-rosewood" />
+            <button type="button" id="noorMicBtn" onclick="toggleNoorVoiceInput()" title="Speak with Gemini" aria-label="Speak with Gemini"
+              class="w-10 h-10 rounded-full bg-cookie-100 hover:bg-cookie-200 border border-cookie-300 text-rosewood flex items-center justify-center text-base font-bold transition cursor-pointer shrink-0">
               🎤
             </button>
-            <button type="submit" id="aiFoodScanBtn"
-              class="px-3.5 sm:px-4 py-2.5 rounded-2xl bg-blush-500 hover:bg-blush-600 text-white text-xs sm:text-sm font-bold shadow-card transition cursor-pointer shrink-0">
-              Ask Gemini
+            <button type="submit" id="aiFoodScanBtn" title="Send to Gemini" aria-label="Send to Gemini"
+              class="w-10 h-10 rounded-full bg-blush-500 hover:bg-blush-600 text-white flex items-center justify-center text-sm font-extrabold shadow-card transition cursor-pointer shrink-0">
+              ➤
             </button>
           </div>
           <p id="noorMicStatus" class="hidden text-[11px] font-bold text-blush-600 px-1">
@@ -792,8 +812,8 @@
 
         <!-- Noor Gemini Response Area -->
         <div id="foodScanOutput" class="rounded-2xl bg-cookie-50/90 border border-cookie-200 p-3.5 sm:p-4 text-xs sm:text-sm text-rosewood leading-relaxed break-words space-y-2">
-          <p class="font-bold text-rosewood">Noor Gemini Assistant Ready ✨</p>
-          <p class="text-warmmuted">Ask any question, research nutrition or health topics, or share how you feel physically. Add your Gemini API key in <strong>Account &amp; Sync</strong> for full live Gemini reasoning and web search grounding.</p>
+          <p class="font-bold text-rosewood">Gemini Assistant Ready ✨</p>
+          <p class="text-warmmuted">Tap <strong>+</strong> to attach a food photo and ask <em>"What food is this? How many calories? Should I eat it?"</em>, or ask any question in English or Bangla.</p>
         </div>
       </div>
     </section>
@@ -1046,7 +1066,7 @@
         state.days[dateStr] = {
           meals: { morning: [], lunch: [], snack: [], dinner: [] },
           water: 0,
-          tummy: null, // 'cleared' | 'little' | 'not_yet' | null
+          tummy: null,
           note: '',
           movement: {},
           prayers: {},
@@ -1086,7 +1106,6 @@
       manifestLink.href = URL.createObjectURL(manifestBlob);
       document.head.appendChild(manifestLink);
 
-      // Register inline Service Worker when served over HTTPS or localhost
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
         const swCode = `
           self.addEventListener('install', (e) => self.skipWaiting());
@@ -1689,6 +1708,7 @@
     // ==================== VIEW 5: NOOR AI SCAN ====================
     let noorSpeechRecognition = null;
     let noorChatHistory = [];
+    let noorAttachedImage = null;
 
     function buildWellnessContextSummary() {
       const day = getDayData(selectedDate);
@@ -1705,540 +1725,27 @@
       return `Date: ${selectedDate}. Meals: ${allFoods.join(', ') || 'none logged yet'}. Total calories: ${totalKcal} kcal. Water: ${water}/8 glasses. Tummy status: ${tummy}. Prayers done: ${prayers}/5. Gentle movement steps: ${moveSteps}/4. Note: ${note || 'none'}.`;
     }
 
-    async function callGeminiNoor(userMessage, includeHistory = true) {
-      if (!state.geminiApiKey) return null;
-
-      const systemInstruction = {
-        parts: [{
-          text: `You are Noor, a thoughtful, thorough, and natural Gemini assistant inside "Afsana's Daily Life". Understand every question carefully, research thoroughly using Google Search grounding when helpful, and answer accurately and clearly. Reply in Bangla if the user asks in Bangla, or in English if the user asks in English. When discussing health, food, calories, iron/vitamin C, hydration, digestion, or daily routines, give structured, actionable guidance on what to do next and when to track updates.`
-        }]
-      };
-
-      const contents = [];
-      if (includeHistory && noorChatHistory.length > 0) {
-        noorChatHistory.slice(-6).forEach((turn) => {
-          contents.push({
-            role: turn.role,
-            parts: [{ text: turn.text }]
-          });
-        });
-      }
-      contents.push({
-        role: 'user',
-        parts: [{ text: userMessage }]
-      });
-
-      const endpoints = [
-        { model: 'gemini-2.5-flash', useSearch: true },
-        { model: 'gemini-2.5-flash', useSearch: false },
-        { model: 'gemini-3-flash-preview', useSearch: false }
-      ];
-
-      for (const cfg of endpoints) {
-        try {
-          const url = `https://generativelanguage.googleapis.com/v1beta/models/${cfg.model}:generateContent?key=${encodeURIComponent(state.geminiApiKey)}`;
-          const payload = {
-            systemInstruction,
-            contents
-          };
-          if (cfg.useSearch) {
-            payload.tools = [{ google_search: {} }];
-          }
-
-          const res = await fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          });
-
-          if (!res.ok) continue;
-          const data = await res.json();
-          const candidate = data?.candidates?.[0];
-          const reply = candidate?.content?.parts
-            ?.map((p) => p.text || '')
-            .join('\n')
-            .trim();
-
-          if (reply) {
-            if (includeHistory) {
-              noorChatHistory.push({ role: 'user', text: userMessage });
-              noorChatHistory.push({ role: 'model', text: reply });
-            }
-            return reply;
-          }
-        } catch (err) {
-          // Try next configuration
-        }
-      }
-      return null;
+    function triggerNoorImageUpload() {
+      const input = document.getElementById('noorImageInput');
+      if (input) input.click();
     }
 
-    function speakNoorReply(text) {
-      try {
-        if (!('speechSynthesis' in window)) return;
-        window.speechSynthesis.cancel();
-        const plain = String(text).replace(/<[^>]+>/g, ' ').replace(/[*#•]+/g, ' ').trim();
-        if (!plain) return;
-        const utter = new SpeechSynthesisUtterance(plain.slice(0, 320));
-        const hasBangla = /[\u0980-\u09FF]/.test(plain);
-        utter.lang = hasBangla ? 'bn-BD' : 'en-US';
-        utter.rate = 0.98;
-        window.speechSynthesis.speak(utter);
-      } catch (e) {}
-    }
-
-    function formatMarkdownLite(text) {
-      return escapeHtml(text)
-        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-        .replace(/\n/g, '<br>');
-    }
-
-    async function runTodayRoutineScan() {
-      const day = getDayData(selectedDate);
-      const outEl = document.getElementById('routineScanOutput');
-      const btn = document.getElementById('runRoutineScanBtn');
-      const ctx = buildWellnessContextSummary();
-
-      btn.disabled = true;
-      btn.textContent = 'Scanning...';
-
-      const geminiReply = await callGeminiNoor(
-        `Analyze this daily wellness log and give a clear, practical action guide covering meals/calories, iron & vitamin C pairing, hydration, tummy comfort, and when to log updates: ${ctx}`,
-        false
-      );
-
-      btn.disabled = false;
-      btn.textContent = "✨ Scan Today's Routine";
-
-      if (geminiReply) {
-        outEl.innerHTML = `<div class="text-rosewood leading-relaxed">${formatMarkdownLite(geminiReply)}</div>`;
-        return;
-      }
-
-      const totalKcal = calculateDayCalories(day);
-      const water = day.water || 0;
-      const prayers = DAILY_PRAYERS.filter((p) => Boolean(day.prayers?.[p])).length;
-      const moveSteps = MOVEMENT_STEPS.filter((s) => Boolean(day.movement?.[s.id])).length;
-
-      const lines = [
-        `<strong>1. Meals &amp; Calories (${totalKcal} kcal):</strong> ${totalKcal > 0 ? 'Pair iron-rich foods (greens, lentils, liver, egg) with Vitamin C (guava, lemon, amla) for better absorption.' : 'No meals logged yet today. Start with a balanced option like guava, banana, egg, or dal & roti.'}`,
-        `<strong>2. Hydration (${water}/8 glasses):</strong> ${water >= 6 ? 'Great hydration pace today.' : `Drink ${8 - water} more glasses gradually to support energy and comfortable bowel movement.`}`,
-        `<strong>3. Tummy Comfort:</strong> ${day.tummy === 'cleared' ? 'Cleared today—keep maintaining fiber and water.' : day.tummy === 'little' ? 'Partially cleared—add warm water and fiber-rich foods like papaya or guava.' : 'Not marked as cleared yet—warm water, ripe papaya/guava, and gentle walking can help.'}`,
-        `<strong>4. Movement &amp; Prayer:</strong> ${moveSteps}/4 movement steps and ${prayers}/5 prayers logged. Add your Gemini API key in Account &amp; Sync for live Gemini research answers.`
-      ];
-
-      outEl.innerHTML = `<div class="space-y-2">${lines.map((l) => `<p>${l}</p>`).join('')}</div>`;
-    }
-
-    function quickAskNoor(questionText) {
-      const input = document.getElementById('aiFoodQueryInput');
-      input.value = questionText;
-      handleFoodScanQuery({ preventDefault: () => {} });
-    }
-
-    function toggleNoorVoiceInput() {
-      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-      const statusEl = document.getElementById('noorMicStatus');
-      const micBtn = document.getElementById('noorMicBtn');
-      const langSelect = document.getElementById('noorVoiceLang');
-
-      if (!SpeechRec) {
-        showToast('Voice recognition is not supported in this browser—please type your question.');
-        return;
-      }
-
-      if (noorSpeechRecognition) {
-        noorSpeechRecognition.stop();
-        noorSpeechRecognition = null;
-        micBtn.classList.remove('bg-blush-500', 'text-white');
-        statusEl.classList.add('hidden');
-        return;
-      }
-
-      const rec = new SpeechRec();
-      rec.lang = langSelect ? langSelect.value : 'en-US';
-      rec.interimResults = false;
-      rec.maxAlternatives = 1;
-
-      micBtn.classList.add('bg-blush-500', 'text-white');
-      statusEl.classList.remove('hidden');
-      statusEl.textContent = rec.lang.startsWith('bn')
-        ? '🎙️ Listening in Bangla... speak your question or health update.'
-        : '🎙️ Listening in English... speak your question or health update.';
-
-      rec.onresult = (event) => {
-        const spoken = event.results[0]?.[0]?.transcript || '';
-        if (spoken) {
-          document.getElementById('aiFoodQueryInput').value = spoken;
-          handleFoodScanQuery({ preventDefault: () => {} });
-        }
-      };
-
-      rec.onerror = () => {
-        showToast('Could not capture voice—try again or type your message.');
-      };
-
-      rec.onend = () => {
-        noorSpeechRecognition = null;
-        micBtn.classList.remove('bg-blush-500', 'text-white');
-        statusEl.classList.add('hidden');
-      };
-
-      noorSpeechRecognition = rec;
-      rec.start();
-    }
-
-    async function handleFoodScanQuery(e) {
-      e.preventDefault();
-      const inputEl = document.getElementById('aiFoodQueryInput');
-      const query = inputEl.value.trim();
-      const outEl = document.getElementById('foodScanOutput');
-      const btn = document.getElementById('aiFoodScanBtn');
-      if (!query) return;
-
-      outEl.classList.remove('hidden');
-      const ctx = buildWellnessContextSummary();
-
-      btn.disabled = true;
-      btn.textContent = 'Thinking...';
-      outEl.innerHTML = `<p class="text-xs font-semibold text-warmmuted animate-pulse">Researching &amp; preparing a tailored response for: “${escapeHtml(query)}”...</p>`;
-
-      const promptWithContext = `${query}
-
-[Current Daily Tracker Context: ${ctx}]`;
-      const geminiReply = await callGeminiNoor(promptWithContext, true);
-
-      btn.disabled = false;
-      btn.textContent = 'Ask Gemini';
-
-      if (geminiReply) {
-        outEl.innerHTML = `
-          <div class="text-[11px] font-bold text-blush-600 mb-1.5">Query: “${escapeHtml(query)}”</div>
-          <div class="text-rosewood leading-relaxed">${formatMarkdownLite(geminiReply)}</div>
-        `;
-        speakNoorReply(geminiReply);
-        inputEl.value = '';
-        return;
-      }
-
-      // Dynamic non-canned local fallback when no Gemini API key is configured yet
-      const est = estimateFoodDetails(query);
-      const isBangla = /[\u0980-\u09FF]/.test(query);
-      const day = getDayData(selectedDate);
-      const totalKcal = calculateDayCalories(day);
-      const water = day.water || 0;
-
-      const dynamicFallback = isBangla
-        ? `আপনার প্রশ্ন (“${query}”) অনুযায়ী আজকের লগ (ক্যালোরি: ${totalKcal} kcal, পানি: ${water}/8 গ্লাস) বিবেচনায় পুষ্টি ও হজমের ভারসাম্য বজায় রাখুন। পূর্ণাঙ্গ লাইভ জেমিনি রিসার্চ ও গভীর উত্তরের জন্য Account & Sync সেকশনে Gemini API Key যুক্ত করুন।`
-        : `Regarding "${query}" (today's log: ${totalKcal} kcal, ${water}/8 glasses of water): focus on steady hydration, balanced fiber/iron intake, and updating your tracker after meals or symptoms. Add a Gemini API key in Account & Sync for full live Gemini reasoning and web search answers.`;
-
-      outEl.innerHTML = `
-        <div class="text-[11px] font-bold text-blush-600 mb-1">Query: “${escapeHtml(query)}”</div>
-        <p class="font-bold text-rosewood">${escapeHtml(est.name)} (~${est.baseCalories} kcal reference)</p>
-        <p class="mt-1 text-rosewood leading-relaxed">${escapeHtml(dynamicFallback)}</p>
-      `;
-      speakNoorReply(dynamicFallback);
-      inputEl.value = '';
-    }
-
-    // ==================== VIEW 6: MONTHLY REPORT ====================
-    function renderMonthlyReport() {
-      const picker = document.getElementById('reportMonthPicker');
-      if (!picker.value) picker.value = selectedDate.slice(0, 7);
-
-      const [year, month] = picker.value.split('-').map(Number);
-      const totalDays = new Date(year, month, 0).getDate();
-      const firstWeekday = new Date(year, month - 1, 1).getDay();
-
-      let activeDays = 0;
-      let totalKcalSum = 0;
-      let waterGoalDays = 0;
-      let tummyClearedDays = 0;
-
-      const grid = document.getElementById('reportCalendarGrid');
-      grid.innerHTML = '';
-
-      for (let i = 0; i < firstWeekday; i++) {
-        const blank = document.createElement('div');
-        blank.className = 'h-14 rounded-2xl bg-blush-50/40';
-        grid.appendChild(blank);
-      }
-
-      for (let d = 1; d <= totalDays; d++) {
-        const dateStr = `${year}-${String(month).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-        const rec = state.days[dateStr];
-        const kcal = rec ? calculateDayCalories(rec) : 0;
-        const hasActivity = Boolean(rec && (kcal > 0 || (rec.water || 0) > 0 || rec.tummy || (rec.note || '').trim()));
-
-        if (hasActivity) {
-          activeDays++;
-          totalKcalSum += kcal;
-        }
-        if (rec && (rec.water || 0) >= 6) waterGoalDays++;
-        if (rec && rec.tummy === 'cleared') tummyClearedDays++;
-
-        let dotClass = 'bg-transparent';
-        if (rec?.tummy === 'cleared') dotClass = 'bg-emerald-500';
-        else if (rec?.tummy === 'little') dotClass = 'bg-amber-400';
-        else if (rec?.tummy === 'not_yet') dotClass = 'bg-blush-400';
-
-        const cell = document.createElement('button');
-        cell.type = 'button';
-        cell.onclick = () => {
-          selectedDate = dateStr;
-          openView('home');
-        };
-        cell.className = `h-14 rounded-2xl p-1.5 border flex flex-col justify-between text-left transition cursor-pointer ${
-          dateStr === selectedDate
-            ? 'bg-blush-100 border-blush-400'
-            : 'bg-blush-50/60 hover:bg-blush-100/60 border-blush-200/80'
-        }`;
-        cell.innerHTML = `
-          <div class="flex items-center justify-between w-full">
-            <span class="text-[11px] font-extrabold text-rosewood">${d}</span>
-            <span class="w-2 h-2 rounded-full ${dotClass}"></span>
-          </div>
-          <span class="text-[10px] font-bold ${kcal > 0 ? 'text-blush-700' : 'text-warmmuted/50'}">
-            ${kcal > 0 ? kcal : '—'}
-          </span>
-        `;
-        grid.appendChild(cell);
-      }
-
-      document.getElementById('repAvgKcal').textContent = activeDays > 0 ? Math.round(totalKcalSum / activeDays) : 0;
-      document.getElementById('repWaterDays').textContent = waterGoalDays;
-      document.getElementById('repTummyDays').textContent = tummyClearedDays;
-      document.getElementById('repActiveDays').textContent = activeDays;
-    }
-
-    // ==================== VIEW 7: FOOD MENU ====================
-    function renderFoodMenuView() {
-      document.getElementById('menuFoodCount').textContent = state.menuFoods.length;
-      const listEl = document.getElementById('menuFoodsList');
-      listEl.innerHTML = state.menuFoods.map((food, idx) => `
-        <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-blush-50/70 border border-blush-200/80">
-          <div class="min-w-0">
-            <p class="text-xs sm:text-sm font-bold text-rosewood truncate">${escapeHtml(food.name)} <span class="text-blush-600">(${food.calories} kcal)</span></p>
-            <p class="text-[11px] text-warmmuted truncate">${escapeHtml(food.benefit || '')}</p>
-          </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button type="button" onclick="editMenuFood(${idx})"
-              class="px-2.5 py-1 rounded-xl bg-white hover:bg-blush-100 border border-blush-200 text-xs font-bold text-rosewood transition cursor-pointer">
-              Edit
-            </button>
-            <button type="button" onclick="deleteMenuFood(${idx})"
-              class="px-2.5 py-1 rounded-xl bg-white hover:bg-blush-100 border border-blush-200 text-xs font-bold text-blush-600 transition cursor-pointer">
-              Delete
-            </button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function handleSaveMenuFood(e) {
-      e.preventDefault();
-      const idx = Number(document.getElementById('editMenuIndex').value);
-      const name = document.getElementById('menuFoodName').value.trim();
-      const calories = Math.max(0, Math.round(Number(document.getElementById('menuFoodKcal').value) || 0));
-      const benefit = document.getElementById('menuFoodBenefit').value.trim() || 'Everyday healthy choice';
-      if (!name) return;
-
-      if (idx >= 0 && state.menuFoods[idx]) {
-        state.menuFoods[idx] = { name, calories, benefit };
-        showToast('Food updated in menu');
-      } else {
-        state.menuFoods.unshift({ name, calories, benefit });
-        showToast('Food added to menu');
-      }
-
-      saveAppState();
-      resetMenuForm();
-      renderFoodMenuView();
-    }
-
-    function editMenuFood(idx) {
-      const food = state.menuFoods[idx];
-      if (!food) return;
-      document.getElementById('editMenuIndex').value = idx;
-      document.getElementById('menuFoodName').value = food.name;
-      document.getElementById('menuFoodKcal').value = food.calories;
-      document.getElementById('menuFoodBenefit').value = food.benefit || '';
-      document.getElementById('saveMenuFoodBtn').textContent = 'Update Food';
-      document.getElementById('cancelMenuEditBtn').classList.remove('hidden');
-    }
-
-    function resetMenuForm() {
-      document.getElementById('editMenuIndex').value = '-1';
-      document.getElementById('menuFoodName').value = '';
-      document.getElementById('menuFoodKcal').value = '';
-      document.getElementById('menuFoodBenefit').value = '';
-      document.getElementById('saveMenuFoodBtn').textContent = '+ Save to Menu';
-      document.getElementById('cancelMenuEditBtn').classList.add('hidden');
-    }
-
-    function deleteMenuFood(idx) {
-      state.menuFoods.splice(idx, 1);
-      saveAppState();
-      renderFoodMenuView();
-      showToast('Food removed from menu');
-    }
-
-    // ==================== VIEW 8: ACCOUNT, CLOUD SYNC & BACKUP ====================
-    function renderAccountView() {
-      document.getElementById('appsScriptUrlInput').value = state.appsScriptUrl || '';
-      document.getElementById('geminiKeyInput').value = state.geminiApiKey || '';
-    }
-
-    function saveAppsScriptUrl(val) {
-      state.appsScriptUrl = val.trim();
-      saveAppState();
-      showToast(state.appsScriptUrl ? 'Google Sheet URL saved' : 'Google Sheet URL cleared');
-    }
-
-    function saveGeminiApiKey(val) {
-      state.geminiApiKey = val.trim();
-      saveAppState();
-      showToast(state.geminiApiKey ? 'Gemini API key saved' : 'Gemini API key cleared');
-    }
-
-    async function syncWithGoogleSheet() {
-      if (!state.appsScriptUrl) {
-        showToast('Add your Google Apps Script URL first');
-        return;
-      }
-      const btn = document.getElementById('syncNowBtn');
-      if (btn) {
-        btn.disabled = true;
-        btn.textContent = 'Syncing...';
-      }
-      updateSyncBadge('Syncing...', 'amber');
-
-      try {
-        const res = await fetch(state.appsScriptUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            action: 'sync',
-            email: AUTHORIZED_EMAIL,
-            password: state.password,
-            menuFoods: state.menuFoods,
-            days: state.days
-          })
-        });
-        const data = await res.json();
-        if (data && data.days) {
-          state.days = { ...data.days, ...state.days };
-          if (data.password) state.password = data.password;
-          saveAppState();
-        }
-        updateSyncBadge('Synced with Sheet', 'emerald');
-        showToast('Synced with Google Sheet!');
-      } catch (err) {
-        updateSyncBadge('Saved Locally', 'emerald');
-        showToast('Cloud sync unreachable—saved safely on device');
-      } finally {
-        if (btn) {
-          btn.disabled = false;
-          btn.textContent = '🔄 Sync Now';
-        }
-      }
-    }
-
-    function exportJsonBackup() {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `afsanas-daily-life-backup-${getTodayIso()}.json`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-      showToast('JSON backup exported');
-    }
-
-    function importJsonBackup(e) {
-      const file = e.target.files[0];
+    function handleNoorImageSelect(e) {
+      const file = e.target.files?.[0];
       if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        showToast('Please select an image file');
+        return;
+      }
       const reader = new FileReader();
       reader.onload = (ev) => {
-        try {
-          const parsed = JSON.parse(ev.target.result);
-          if (parsed && typeof parsed === 'object' && parsed.days) {
-            state.days = parsed.days;
-            if (Array.isArray(parsed.menuFoods) && parsed.menuFoods.length) state.menuFoods = parsed.menuFoods;
-            if (parsed.password) state.password = parsed.password;
-            saveAppState();
-            openView('home');
-            showToast('Backup restored successfully!');
-          } else {
-            showToast('Invalid backup file');
-          }
-        } catch {
-          showToast('Could not read backup file');
-        }
-      };
-      reader.readAsText(file);
-    }
-
-    // ==================== UTILITIES ====================
-    function updateSyncBadge(text) {
-      const el = document.getElementById('syncStatusText');
-      if (el) el.textContent = text;
-    }
-
-    function showToast(msg) {
-      const banner = document.getElementById('toastBanner');
-      document.getElementById('toastText').textContent = msg;
-      banner.classList.remove('hidden');
-      requestAnimationFrame(() => banner.classList.remove('opacity-0'));
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => {
-        banner.classList.add('opacity-0');
-        setTimeout(() => banner.classList.add('hidden'), 200);
-      }, 2200);
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function initRosePetals() {
-      const layer = document.getElementById('rosePetalsLayer');
-      if (!layer || layer.children.length > 0) return;
-      const petalCount = 14;
-      for (let i = 0; i < petalCount; i++) {
-        const petal = document.createElement('span');
-        petal.className = 'rose-petal';
-        const size = 10 + (i % 4) * 4;
-        petal.style.width = `${size}px`;
-        petal.style.height = `${Math.round(size * 0.72)}px`;
-        petal.style.left = `${(i * 7.2 + 3) % 98}%`;
-        petal.style.setProperty('--petal-dur', `${13 + (i % 6) * 2.2}s`);
-        petal.style.setProperty('--petal-delay', `${-(i * 1.4)}s`);
-        petal.style.setProperty('--petal-sway', `${i % 2 === 0 ? 38 : -38}px`);
-        petal.style.setProperty('--petal-rot', `${i % 2 === 0 ? 250 : -250}deg`);
-        layer.appendChild(petal);
-      }
-    }
-
-    // ==================== INITIALIZATION ====================
-    window.addEventListener('DOMContentLoaded', () => {
-      loadAppState();
-      setupPwaSupport();
-      initRosePetals();
-
-      if (state.isAuthenticated) {
-        enterAuthenticatedApp();
-      } else {
-        document.getElementById('authGateOverlay').classList.remove('hidden');
-      }
-    });
-  </script>
-</body>
-</html>
-Analysing
+        const dataUrl = String(ev.target.result || '');
+        const commaIdx = dataUrl.indexOf(',');
+        const base64 = commaIdx >= 0 ? dataUrl.slice(commaIdx + 1) : '';
+        noorAttachedImage = {
+          mimeType: file.type || 'image/jpeg',
+          base64,
+          name: file.name || 'food-photo.jpg',
+          dataUrl
+        };
+        const preview =
