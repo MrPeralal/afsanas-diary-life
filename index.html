@@ -720,13 +720,12 @@
     </section>
 
     <!-- ==================== VIEW 5: NOOR AI SCAN ==================== -->
-    <!-- ==================== VIEW 5: NOOR AI SCAN ==================== -->
     <section id="view-ai" class="hidden flex-1 w-full max-w-4xl mx-auto px-3.5 sm:px-6 py-4 space-y-4 overflow-x-hidden">
-      <!-- 1. Today's Full Wellness & Routine Scan -->
+      <!-- 1. Today's Routine & Health Scan -->
       <div class="bg-gradient-to-br from-blush-100/90 via-white to-cookie-50 rounded-3xl p-4 sm:p-5 border border-blush-200 shadow-card space-y-3 overflow-hidden">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="min-w-0">
-            <span class="text-[11px] font-extrabold uppercase tracking-wider text-blush-600">Noor Gemini Wellness Assistant</span>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-blush-600">Gemini Wellness Assistant</span>
             <h2 class="text-base sm:text-lg font-extrabold text-rosewood truncate">Today's Routine &amp; Health Scan</h2>
           </div>
           <button type="button" id="runRoutineScanBtn" onclick="runTodayRoutineScan()"
@@ -735,39 +734,39 @@
           </button>
         </div>
         <div id="routineScanOutput" class="rounded-2xl bg-white/95 border border-blush-200 p-3.5 sm:p-4 text-xs sm:text-sm text-rosewood leading-relaxed break-words">
-          Tap <strong>Scan Today's Routine</strong> to get warm, practical guidance on calories, iron &amp; vitamin C pairing, water intake, tummy comfort, and daily health tracking.
+          Tap <strong>Scan Today's Routine</strong> to get clear, practical guidance on calories, iron &amp; vitamin C pairing, hydration, tummy comfort, and daily tracking updates.
         </div>
       </div>
 
-      <!-- 2. Talk or Type with Noor AI (Bangla & English + Mic + Food/Health Guidance) -->
+      <!-- 2. Ask & Talk with Noor Gemini Assistant (English UI + Bangla & English Voice/Chat + Research) -->
       <div class="bg-white rounded-3xl p-4 sm:p-5 border border-blush-200 shadow-card space-y-3.5 overflow-hidden">
         <div class="flex items-start justify-between gap-2">
           <div class="min-w-0">
-            <h3 class="text-sm sm:text-base font-extrabold text-rosewood">Talk or Ask Noor AI (বাংলা / English)</h3>
+            <h3 class="text-sm sm:text-base font-extrabold text-rosewood">Ask or Speak with Noor (Gemini)</h3>
             <p class="text-xs text-warmmuted leading-snug mt-0.5">
-              Ask about any food (calories, iron, digestion), physical feelings, or daily schedule—type or tap the mic to speak.
+              Ask any question, research foods or health topics, or share physical feedback—type or use the mic in English or Bangla.
             </p>
           </div>
-          <select id="noorVoiceLang" aria-label="Voice language"
+          <select id="noorVoiceLang" aria-label="Voice input language"
             class="rounded-xl bg-blush-50 border border-blush-200 px-2.5 py-1.5 text-[11px] font-bold text-rosewood focus:outline-none cursor-pointer shrink-0">
-            <option value="bn-BD" selected>🎤 বাংলা</option>
-            <option value="en-US">🎤 English</option>
+            <option value="en-US" selected>🎤 English</option>
+            <option value="bn-BD">🎤 Bangla</option>
           </select>
         </div>
 
-        <!-- Quick Topic Chips -->
+        <!-- Quick Research & Routine Prompts -->
         <div class="flex flex-wrap gap-1.5">
-          <button type="button" onclick="quickAskNoor('আজকে আমার খাবার, আয়রন, পানি আর পেট পরিষ্কারের বিষয়ে কী করা উচিত?')"
+          <button type="button" onclick="quickAskNoor('Review my logged meals, calories, iron & vitamin C balance, water, and tummy status today and tell me what to do next.')"
             class="px-2.5 py-1.5 rounded-full bg-blush-50 hover:bg-blush-100 border border-blush-200 text-[11px] font-bold text-rosewood transition cursor-pointer">
-            🩺 আজকের হেলথ গাইড
+            🩺 Today's Action Plan
           </button>
-          <button type="button" onclick="quickAskNoor('পেয়ারা, কচু শাক ও ডাল খেলে ক্যালোরি, আয়রন ও হজমে কী উপকার হয়?')"
+          <button type="button" onclick="quickAskNoor('Compare calories, iron content, and digestion benefits of guava, kachu shak, lentils, and papaya.')"
             class="px-2.5 py-1.5 rounded-full bg-cookie-50 hover:bg-cookie-100 border border-cookie-200 text-[11px] font-bold text-rosewood transition cursor-pointer">
-            🥗 খাবার ও আয়রন
+            🥗 Food &amp; Iron Research
           </button>
-          <button type="button" onclick="quickAskNoor('পেট ভার বা কোষ্ঠকাঠিন্য ও দুর্বলতা থাকলে কখন কী করবো?')"
+          <button type="button" onclick="quickAskNoor('What should I do and when should I track updates if I feel bloating, constipation, or low energy?')"
             class="px-2.5 py-1.5 rounded-full bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-[11px] font-bold text-emerald-900 transition cursor-pointer">
-            🌿 পেট ও দুর্বলতা
+            🌿 Digestion &amp; Tracking Guide
           </button>
         </div>
 
@@ -775,7 +774,7 @@
         <form onsubmit="handleFoodScanQuery(event)" class="w-full space-y-2">
           <div class="flex items-center gap-1.5 w-full min-w-0">
             <input type="text" id="aiFoodQueryInput" required
-              placeholder="খাবার, শারীরিক অবস্থা বা প্রশ্ন লিখুন / বলুন..."
+              placeholder="Type or speak a question, food, or health update..."
               class="flex-1 min-w-0 rounded-2xl bg-blush-50/80 border border-blush-200 focus:bg-white focus:border-blush-400 focus:outline-none px-3.5 py-2.5 text-xs sm:text-sm text-rosewood" />
             <button type="button" id="noorMicBtn" onclick="toggleNoorVoiceInput()" title="Speak with Noor AI" aria-label="Speak with Noor AI"
               class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-cookie-100 hover:bg-cookie-200 border border-cookie-300 text-rosewood flex items-center justify-center text-base font-bold transition cursor-pointer shrink-0">
@@ -783,18 +782,18 @@
             </button>
             <button type="submit" id="aiFoodScanBtn"
               class="px-3.5 sm:px-4 py-2.5 rounded-2xl bg-blush-500 hover:bg-blush-600 text-white text-xs sm:text-sm font-bold shadow-card transition cursor-pointer shrink-0">
-              Ask AI
+              Ask Gemini
             </button>
           </div>
           <p id="noorMicStatus" class="hidden text-[11px] font-bold text-blush-600 px-1">
-            🎙️ Listening... speak clearly in Bangla or English.
+            🎙️ Listening... speak clearly in English or Bangla.
           </p>
         </form>
 
-        <!-- Noor Conversation / Answer Area -->
+        <!-- Noor Gemini Response Area -->
         <div id="foodScanOutput" class="rounded-2xl bg-cookie-50/90 border border-cookie-200 p-3.5 sm:p-4 text-xs sm:text-sm text-rosewood leading-relaxed break-words space-y-2">
-          <p class="font-bold text-rosewood">নূর এআই প্রস্তুত ✨</p>
-          <p class="text-warmmuted">আপনার প্রতিদিনের খাবার, ক্যালোরি, আয়রন, পানি, ঘুম বা শারীরিক কোনো অস্বস্তি নিয়ে বাংলা বা ইংরেজিতে প্রশ্ন করুন—আমি ধাপে ধাপে সহজ গাইড দেবো।</p>
+          <p class="font-bold text-rosewood">Noor Gemini Assistant Ready ✨</p>
+          <p class="text-warmmuted">Ask any question, research nutrition or health topics, or share how you feel physically. Add your Gemini API key in <strong>Account &amp; Sync</strong> for full live Gemini reasoning and web search grounding.</p>
         </div>
       </div>
     </section>
@@ -1689,6 +1688,7 @@
 
     // ==================== VIEW 5: NOOR AI SCAN ====================
     let noorSpeechRecognition = null;
+    let noorChatHistory = [];
 
     function buildWellnessContextSummary() {
       const day = getDayData(selectedDate);
@@ -1705,29 +1705,70 @@
       return `Date: ${selectedDate}. Meals: ${allFoods.join(', ') || 'none logged yet'}. Total calories: ${totalKcal} kcal. Water: ${water}/8 glasses. Tummy status: ${tummy}. Prayers done: ${prayers}/5. Gentle movement steps: ${moveSteps}/4. Note: ${note || 'none'}.`;
     }
 
-    async function callGeminiNoor(promptText) {
+    async function callGeminiNoor(userMessage, includeHistory = true) {
       if (!state.geminiApiKey) return null;
-      const models = ['gemini-2.5-flash', 'gemini-3-flash-preview'];
-      for (const model of models) {
+
+      const systemInstruction = {
+        parts: [{
+          text: `You are Noor, a thoughtful, thorough, and natural Gemini assistant inside "Afsana's Daily Life". Understand every question carefully, research thoroughly using Google Search grounding when helpful, and answer accurately and clearly. Reply in Bangla if the user asks in Bangla, or in English if the user asks in English. When discussing health, food, calories, iron/vitamin C, hydration, digestion, or daily routines, give structured, actionable guidance on what to do next and when to track updates.`
+        }]
+      };
+
+      const contents = [];
+      if (includeHistory && noorChatHistory.length > 0) {
+        noorChatHistory.slice(-6).forEach((turn) => {
+          contents.push({
+            role: turn.role,
+            parts: [{ text: turn.text }]
+          });
+        });
+      }
+      contents.push({
+        role: 'user',
+        parts: [{ text: userMessage }]
+      });
+
+      const endpoints = [
+        { model: 'gemini-2.5-flash', useSearch: true },
+        { model: 'gemini-2.5-flash', useSearch: false },
+        { model: 'gemini-3-flash-preview', useSearch: false }
+      ];
+
+      for (const cfg of endpoints) {
         try {
-          const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(state.geminiApiKey)}`;
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${cfg.model}:generateContent?key=${encodeURIComponent(state.geminiApiKey)}`;
+          const payload = {
+            systemInstruction,
+            contents
+          };
+          if (cfg.useSearch) {
+            payload.tools = [{ google_search: {} }];
+          }
+
           const res = await fetch(url, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              systemInstruction: {
-                parts: [{
-                  text: `You are Noor, Afsana's warm, caring Gemini wellness assistant inside "Afsana's Daily Life". Reply in the same language the user uses (Bangla if Bangla, English if English). Give practical, structured, easy-to-follow guidance on nutrition, calories, iron/vitamin C pairing, hydration, tummy comfort/digestion, gentle movement, prayer peace, and what to do next and when to track updates. Keep tone warm, clear, and supportive.`
-                }]
-              },
-              contents: [{ parts: [{ text: promptText }] }]
-            })
+            body: JSON.stringify(payload)
           });
+
           if (!res.ok) continue;
           const data = await res.json();
-          const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
-          if (reply) return reply;
-        } catch (err) {}
+          const candidate = data?.candidates?.[0];
+          const reply = candidate?.content?.parts
+            ?.map((p) => p.text || '')
+            .join('\n')
+            .trim();
+
+          if (reply) {
+            if (includeHistory) {
+              noorChatHistory.push({ role: 'user', text: userMessage });
+              noorChatHistory.push({ role: 'model', text: reply });
+            }
+            return reply;
+          }
+        } catch (err) {
+          // Try next configuration
+        }
       }
       return null;
     }
@@ -1746,6 +1787,12 @@
       } catch (e) {}
     }
 
+    function formatMarkdownLite(text) {
+      return escapeHtml(text)
+        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\n/g, '<br>');
+    }
+
     async function runTodayRoutineScan() {
       const day = getDayData(selectedDate);
       const outEl = document.getElementById('routineScanOutput');
@@ -1756,14 +1803,15 @@
       btn.textContent = 'Scanning...';
 
       const geminiReply = await callGeminiNoor(
-        `Analyze today's health routine and give a clear step-by-step action guide (what to do now, meal/iron/water/tummy guidance, and how to track updates today). Context: ${ctx}`
+        `Analyze this daily wellness log and give a clear, practical action guide covering meals/calories, iron & vitamin C pairing, hydration, tummy comfort, and when to log updates: ${ctx}`,
+        false
       );
 
       btn.disabled = false;
       btn.textContent = "✨ Scan Today's Routine";
 
       if (geminiReply) {
-        outEl.innerHTML = `<div class="whitespace-pre-line text-rosewood">${escapeHtml(geminiReply)}</div>`;
+        outEl.innerHTML = `<div class="text-rosewood leading-relaxed">${formatMarkdownLite(geminiReply)}</div>`;
         return;
       }
 
@@ -1773,10 +1821,10 @@
       const moveSteps = MOVEMENT_STEPS.filter((s) => Boolean(day.movement?.[s.id])).length;
 
       const lines = [
-        `<strong>১. ক্যালোরি ও খাবার (${totalKcal} kcal):</strong> ${totalKcal > 0 ? 'আজকের খাবার লগ হয়েছে—শাক, ডাল বা প্রোটিনের সাথে পেয়ারা, লেবু বা আমলকী রাখলে আয়রন ভালো শোষিত হয়।' : 'এখনো খাবার লগ হয়নি। পেয়ারা, কলা, ডিম বা ডাল-ভাত দিয়ে শুরু করতে পারেন।'}`,
-        `<strong>২. পানি (${water}/8 গ্লাস):</strong> ${water >= 6 ? 'পানি পানের অভ্যাস বেশ ভালো চলছে!' : `আরও ${8 - water} গ্লাস পানি অল্প অল্প করে খেয়ে নিন—এতে পেট ও ত্বক ভালো থাকে।`}`,
-        `<strong>৩. পেট ও হজম:</strong> ${day.tummy === 'cleared' ? 'আজ পেট পরিষ্কার আছে—খুব ভালো!' : day.tummy === 'little' ? 'অল্প পরিমাণে ক্লিয়ার হয়েছে—কুসুম গরম পানি ও আঁশসমৃদ্ধ খাবার নিন।' : 'এখনো ক্লিয়ার না হয়ে থাকলে সকালে/সন্ধ্যায় কুসুম গরম পানি, পাকা পেঁপে বা পেয়ারা এবং হালকা হাঁটা উপকারী।'}`,
-        `<strong>৪. মুভমেন্ট ও নামাজ:</strong> মুভমেন্ট ${moveSteps}/4 ও নামাজ ${prayers}/5 সম্পন্ন। কোনো শারীরিক অনুভূতি (মাথাব্যথা, গ্যাস, দুর্বলতা) থাকলে নিচের বক্স বা মাইকে বলুন।`
+        `<strong>1. Meals &amp; Calories (${totalKcal} kcal):</strong> ${totalKcal > 0 ? 'Pair iron-rich foods (greens, lentils, liver, egg) with Vitamin C (guava, lemon, amla) for better absorption.' : 'No meals logged yet today. Start with a balanced option like guava, banana, egg, or dal & roti.'}`,
+        `<strong>2. Hydration (${water}/8 glasses):</strong> ${water >= 6 ? 'Great hydration pace today.' : `Drink ${8 - water} more glasses gradually to support energy and comfortable bowel movement.`}`,
+        `<strong>3. Tummy Comfort:</strong> ${day.tummy === 'cleared' ? 'Cleared today—keep maintaining fiber and water.' : day.tummy === 'little' ? 'Partially cleared—add warm water and fiber-rich foods like papaya or guava.' : 'Not marked as cleared yet—warm water, ripe papaya/guava, and gentle walking can help.'}`,
+        `<strong>4. Movement &amp; Prayer:</strong> ${moveSteps}/4 movement steps and ${prayers}/5 prayers logged. Add your Gemini API key in Account &amp; Sync for live Gemini research answers.`
       ];
 
       outEl.innerHTML = `<div class="space-y-2">${lines.map((l) => `<p>${l}</p>`).join('')}</div>`;
@@ -1795,7 +1843,7 @@
       const langSelect = document.getElementById('noorVoiceLang');
 
       if (!SpeechRec) {
-        showToast('এই ব্রাউজারে ভয়েস মাইক সাপোর্ট নেই—লিখে প্রশ্ন করুন');
+        showToast('Voice recognition is not supported in this browser—please type your question.');
         return;
       }
 
@@ -1808,15 +1856,15 @@
       }
 
       const rec = new SpeechRec();
-      rec.lang = langSelect ? langSelect.value : 'bn-BD';
+      rec.lang = langSelect ? langSelect.value : 'en-US';
       rec.interimResults = false;
       rec.maxAlternatives = 1;
 
       micBtn.classList.add('bg-blush-500', 'text-white');
       statusEl.classList.remove('hidden');
       statusEl.textContent = rec.lang.startsWith('bn')
-        ? '🎙️ শুনছি... বাংলায় বলুন আপনার খাবার বা শারীরিক অবস্থার কথা।'
-        : '🎙️ Listening... speak in English about food or how you feel.';
+        ? '🎙️ Listening in Bangla... speak your question or health update.'
+        : '🎙️ Listening in English... speak your question or health update.';
 
       rec.onresult = (event) => {
         const spoken = event.results[0]?.[0]?.transcript || '';
@@ -1827,7 +1875,7 @@
       };
 
       rec.onerror = () => {
-        showToast('ভয়েস শোনা যায়নি—আবার চেষ্টা করুন বা লিখে পাঠান');
+        showToast('Could not capture voice—try again or type your message.');
       };
 
       rec.onend = () => {
@@ -1852,56 +1900,47 @@
       const ctx = buildWellnessContextSummary();
 
       btn.disabled = true;
-      btn.textContent = '...';
+      btn.textContent = 'Thinking...';
+      outEl.innerHTML = `<p class="text-xs font-semibold text-warmmuted animate-pulse">Researching &amp; preparing a tailored response for: “${escapeHtml(query)}”...</p>`;
 
-      const geminiReply = await callGeminiNoor(
-        `User asked/spoke: "${query}". Current wellness tracker state: ${ctx}. Give a helpful, caring answer with practical guidance on what to do now, nutrition/calories/iron/digestion if relevant, and how to update today's tracker.`
-      );
+      const promptWithContext = `${query}
+
+[Current Daily Tracker Context: ${ctx}]`;
+      const geminiReply = await callGeminiNoor(promptWithContext, true);
 
       btn.disabled = false;
-      btn.textContent = 'Ask AI';
+      btn.textContent = 'Ask Gemini';
 
       if (geminiReply) {
         outEl.innerHTML = `
-          <div class="text-[11px] font-bold text-blush-600 mb-1">আপনি বলেছেন / লিখেছেন: “${escapeHtml(query)}”</div>
-          <div class="whitespace-pre-line text-rosewood">${escapeHtml(geminiReply)}</div>
+          <div class="text-[11px] font-bold text-blush-600 mb-1.5">Query: “${escapeHtml(query)}”</div>
+          <div class="text-rosewood leading-relaxed">${formatMarkdownLite(geminiReply)}</div>
         `;
         speakNoorReply(geminiReply);
         inputEl.value = '';
         return;
       }
 
+      // Dynamic non-canned local fallback when no Gemini API key is configured yet
       const est = estimateFoodDetails(query);
       const isBangla = /[\u0980-\u09FF]/.test(query);
-      const lower = query.toLowerCase();
+      const day = getDayData(selectedDate);
+      const totalKcal = calculateDayCalories(day);
+      const water = day.water || 0;
 
-      let extraAdvice = '';
-      if (lower.includes('পেট') || lower.includes('গ্যাস') || lower.includes('হজম') || lower.includes('stomach') || lower.includes('constipat')) {
-        extraAdvice = isBangla
-          ? 'পেটের অস্বস্তি বা হজমের সমস্যায় কুসুম গরম পানি, পাকা পেঁপে বা পেয়ারা, এবং ১০–১৫ মিনিট হালকা হাঁটা খুব উপকারী। তৈলাক্ত ও ভারী খাবার এড়িয়ে চলুন এবং Water & Tummy সেকশনে আপডেট রাখুন।'
-          : 'For tummy discomfort or digestion support, sip warm water, choose ripe papaya or guava, and take a gentle 10–15 minute walk. Update Water & Tummy as you go.';
-      } else if (lower.includes('মাথা') || lower.includes('দুর্বল') || lower.includes('head') || lower.includes('weak') || lower.includes('tired')) {
-        extraAdvice = isBangla
-          ? 'দুর্বলতা বা মাথা ধরার মতো লাগলে নিয়মিত খাবার, পানি ও আয়রন-ভিটামিন সি যুক্ত খাবার (যেমন শাক, ডাল, ডিমের সাথে লেবু বা পেয়ারা) জরুরি। বিশ্রাম নিন এবং আজকের খাবার ও পানি লগ করুন।'
-          : 'If feeling weak or lightheaded, keep steady calories, hydrate well, and pair iron-rich foods (greens, lentils, egg) with Vitamin C like guava or lemon.';
-      } else {
-        extraAdvice = isBangla
-          ? `${est.benefit}। Meals সেকশনে এটি সহজেই যোগ করতে পারেন এবং সারাদিনের পানি ও ঘুমের সাথে ব্যালেন্স রাখুন।`
-          : `${est.benefit}. You can log this in Meals & Calories and keep water and gentle movement balanced through the day.`;
-      }
-
-      const replyText = isBangla
-        ? `${est.name} (আনুমানিক ~${est.baseCalories} kcal): ${extraAdvice}`
-        : `${est.name} (~${est.baseCalories} kcal): ${extraAdvice}`;
+      const dynamicFallback = isBangla
+        ? `আপনার প্রশ্ন (“${query}”) অনুযায়ী আজকের লগ (ক্যালোরি: ${totalKcal} kcal, পানি: ${water}/8 গ্লাস) বিবেচনায় পুষ্টি ও হজমের ভারসাম্য বজায় রাখুন। পূর্ণাঙ্গ লাইভ জেমিনি রিসার্চ ও গভীর উত্তরের জন্য Account & Sync সেকশনে Gemini API Key যুক্ত করুন।`
+        : `Regarding "${query}" (today's log: ${totalKcal} kcal, ${water}/8 glasses of water): focus on steady hydration, balanced fiber/iron intake, and updating your tracker after meals or symptoms. Add a Gemini API key in Account & Sync for full live Gemini reasoning and web search answers.`;
 
       outEl.innerHTML = `
-        <div class="text-[11px] font-bold text-blush-600 mb-1">প্রশ্ন / কথা: “${escapeHtml(query)}”</div>
-        <p class="font-bold text-rosewood">${escapeHtml(est.name)} — ~${est.baseCalories} kcal</p>
-        <p class="mt-1">${escapeHtml(extraAdvice)}</p>
+        <div class="text-[11px] font-bold text-blush-600 mb-1">Query: “${escapeHtml(query)}”</div>
+        <p class="font-bold text-rosewood">${escapeHtml(est.name)} (~${est.baseCalories} kcal reference)</p>
+        <p class="mt-1 text-rosewood leading-relaxed">${escapeHtml(dynamicFallback)}</p>
       `;
-      speakNoorReply(replyText);
+      speakNoorReply(dynamicFallback);
       inputEl.value = '';
     }
+
     // ==================== VIEW 6: MONTHLY REPORT ====================
     function renderMonthlyReport() {
       const picker = document.getElementById('reportMonthPicker');
