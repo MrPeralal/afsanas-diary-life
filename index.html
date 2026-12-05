@@ -376,181 +376,134 @@
       </div>
     </header>
 
-    <!-- ==================== VIEW 0: CLEAN ICON-GRID HOME HUB ==================== -->
-    <main id="view-home" class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-28 space-y-5">
+    <!-- ==================== VIEW 0: FULL-SCREEN ORGANIZED ICON-GRID HOME HUB ==================== -->
+    <main id="view-home" class="flex-1 w-full max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 pt-3 pb-32 flex flex-col justify-between gap-4">
 
-      <!-- Date Switcher & Compact Today's Snapshot Bar -->
-      <section class="bg-white rounded-3xl p-4 sm:p-5 border border-blush-200/90 shadow-card space-y-4">
-        <!-- Date Navigation Row -->
-        <div class="flex items-center justify-between gap-2">
-          <div>
-            <p class="text-[11px] font-bold uppercase tracking-wider text-blush-500">Daily Wellness Hub</p>
-            <h1 id="homeDateTitle" class="font-serif text-lg sm:text-xl font-bold text-rosewood">Today</h1>
+      <div class="space-y-4">
+        <!-- Compact Date & Live Status Bar -->
+        <div class="bg-white/95 rounded-2xl px-3.5 py-2.5 border border-blush-200/90 shadow-card flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <h1 id="homeDateTitle" class="font-serif text-base sm:text-lg font-bold text-rosewood truncate">Today</h1>
+            <p id="homeRoutineSummary" class="text-[11px] text-warmmuted truncate">
+              0 / 5 Prayers • 0 / 4 Gentle Steps • 0 Dhikr
+            </p>
           </div>
-          <div class="flex items-center bg-blush-50 border border-blush-200 rounded-full p-1 gap-1">
+          <div class="flex items-center bg-blush-50 border border-blush-200 rounded-full p-0.5 gap-0.5 shrink-0">
             <button type="button" onclick="changeSelectedDate(-1)" aria-label="Previous day"
-              class="w-8 h-8 rounded-full hover:bg-white text-rosewood font-bold text-sm flex items-center justify-center transition cursor-pointer">
+              class="w-7 h-7 rounded-full hover:bg-white text-rosewood font-bold text-xs flex items-center justify-center transition cursor-pointer">
               ‹
             </button>
             <input type="date" id="homeDatePicker" onchange="setSelectedDate(this.value)"
-              class="bg-transparent text-xs font-bold text-rosewood focus:outline-none cursor-pointer px-1" />
+              class="bg-transparent text-[11px] font-bold text-rosewood focus:outline-none cursor-pointer px-1 w-[94px]" />
             <button type="button" onclick="jumpToToday()"
-              class="px-2.5 py-1 rounded-full bg-white text-[11px] font-bold text-blush-600 shadow-sm hover:bg-blush-100 transition cursor-pointer">
+              class="px-2 py-0.5 rounded-full bg-white text-[11px] font-bold text-blush-600 shadow-sm hover:bg-blush-100 transition cursor-pointer">
               Today
             </button>
             <button type="button" onclick="changeSelectedDate(1)" aria-label="Next day"
-              class="w-8 h-8 rounded-full hover:bg-white text-rosewood font-bold text-sm flex items-center justify-center transition cursor-pointer">
+              class="w-7 h-7 rounded-full hover:bg-white text-rosewood font-bold text-xs flex items-center justify-center transition cursor-pointer">
               ›
             </button>
           </div>
         </div>
 
-        <!-- Compact 3-Metric Snapshot Pill Row -->
-        <div class="grid grid-cols-3 gap-2.5">
+        <!-- FULL-SCREEN ORGANIZED ICON GRID (3 columns on mobile like bKash home grid, 4 on larger screens) -->
+        <section class="bg-white rounded-3xl px-3 py-5 sm:px-6 sm:py-7 border border-blush-200/80 shadow-card">
+          <div class="grid grid-cols-3 sm:grid-cols-4 gap-x-2 gap-y-6 sm:gap-x-6 sm:gap-y-8">
+            <!-- 1. Meals & Calories -->
+            <button type="button" onclick="openView('meals')" class="hub-tile flex flex-col items-center text-center px-1 cursor-pointer group">
+              <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-blush-50/90 border border-blush-200/80 flex items-center justify-center text-3xl sm:text-4xl shadow-xs group-hover:scale-105 transition">
+                🌸
+              </div>
+              <span class="mt-2 text-xs sm:text-sm font-semibold text-rosewood leading-tight">Meals &amp; Calories</span>
+            </button>
+
+            <!-- 2. Water Intake -->
+            <button type="button" onclick="openView('water')" class="hub-tile flex flex-col items-center text-center px-1 cursor-pointer group">
+              <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-sky-50/90 border border-sky-200/80 flex items-center justify-center text-3xl sm:text-4xl shadow-xs group-hover:scale-105 transition">
+                💧
+              </div>
+              <span class="mt-2 text-xs sm:text-sm font-semibold text-rosewood leading-tight">Water <span id="snapWater" class="font-extrabold text-sky-700">0</span>/8</span>
+            </button>
+
+            <!-- 3. Tummy Comfort -->
+            <button type="button" onclick="openView('water')" class="hub-tile flex flex-col items-center text-center px-1 cursor-pointer group">
+              <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-cookie-50 border border-cookie-200 flex items-center justify-center text-3xl sm:text-4xl shadow-xs group-hover:scale-105 transition">
+                🌿
+              </div>
+              <span id="snapTummy" class="mt-2 text-xs sm:text-sm font-semibold text-rosewood leading-tight">Tummy Check</span>
+            </button>
+
+            <!-- 4. Gentle Movement -->
+            <button type="button" onclick="openView('movement')" class="hub-tile flex flex-col items-center text-center px-1 cursor-pointer group">
+              <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-emerald-50/90 border border-emerald-200/80 flex items-center justify-center text-3xl sm:text-4xl shadow-xs group-hover:scale-105 transition">
+                🧘‍♀️
+              </div>
+              <span class="mt-2 text-xs sm:text-sm font-semibold text-rosewood leading-tight">Gentle Movement</span>
+            </button>
+
+            <!-- 5. Faith & Prayer -->
+            <button type="button" onclick="openView('faith')" class="hub-tile flex flex-col items-center text-center px-1 cursor-pointer group">
+              <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-amber-50/90 border border-amber-200/80 flex items-center justify-center text-3xl sm:text-4xl shadow-xs group-hover:scale-105 transition">
+                🌙
+              </div>
+              <span class="mt-2 text-xs sm:text-sm font-semibold text-rosewood leading-tight">Faith &amp; Prayer</span>
+            </button>
+
+            <!-- 6. Noor AI Scan -->
+            <button type="button" onclick="openView('ai')" class="hub-tile flex flex-col items-center text-center px-1 cursor-pointer group">
+              <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-purple-50/90 border border-purple-200/80 flex items-center justify-center text-3xl sm:text-4xl shadow-xs group-hover:scale-105 transition">
+                ✨
+              </div>
+              <span class="mt-2 text-xs sm:text-sm font-semibold text-rosewood leading-tight">Noor AI Scan</span>
+            </button>
+
+            <!-- 7. Monthly Report -->
+            <button type="button" onclick="openView('report')" class="hub-tile flex flex-col items-center text-center px-1 cursor-pointer group">
+              <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-rose-50/90 border border-rose-200/80 flex items-center justify-center text-3xl sm:text-4xl shadow-xs group-hover:scale-105 transition">
+                📅
+              </div>
+              <span class="mt-2 text-xs sm:text-sm font-semibold text-rosewood leading-tight">Monthly Report</span>
+            </button>
+
+            <!-- 8. Food Menu -->
+            <button type="button" onclick="openView('menu')" class="hub-tile flex flex-col items-center text-center px-1 cursor-pointer group">
+              <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-orange-50/90 border border-orange-200/80 flex items-center justify-center text-3xl sm:text-4xl shadow-xs group-hover:scale-105 transition">
+                🍓
+              </div>
+              <span class="mt-2 text-xs sm:text-sm font-semibold text-rosewood leading-tight">Food Menu</span>
+            </button>
+
+            <!-- 9. Account & Sync -->
+            <button type="button" onclick="openView('account')" class="hub-tile flex flex-col items-center text-center px-1 cursor-pointer group">
+              <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-slate-100/90 border border-slate-200/80 flex items-center justify-center text-3xl sm:text-4xl shadow-xs group-hover:scale-105 transition">
+                🔐
+              </div>
+              <span class="mt-2 text-xs sm:text-sm font-semibold text-rosewood leading-tight">Account &amp; Sync</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Gentle Daily Tip Strip -->
+        <div class="bg-cookie-50/95 rounded-2xl px-4 py-3 border border-cookie-200 flex items-center gap-3">
+          <span class="text-xl shrink-0">🌷</span>
+          <p id="dailyTipText" class="text-xs text-rosewood/90 leading-snug">
+            Pair iron-rich greens or dal with lemon or guava so your body absorbs iron easily and keeps digestion smooth.
+          </p>
+        </div>
+      </div>
+
+      <!-- Bottom Full-Width Action Bar (Inspired by the reference mobile screen) -->
+      <div class="fixed bottom-0 inset-x-0 z-20 bg-gradient-to-r from-blush-500 to-blush-600 text-white px-4 pt-3.5 pb-4 shadow-float rounded-t-3xl">
+        <div class="w-full max-w-4xl mx-auto space-y-2.5">
+          <div class="flex items-center justify-between text-xs font-bold px-1">
+            <span>Today's Intake: <strong id="snapCalories" class="text-white">0</strong> kcal</span>
+            <button type="button" onclick="openViewAndScanToday()" class="underline underline-offset-2 text-blush-50 hover:text-white cursor-pointer">
+              ✨ Scan Today's Routine →
+            </button>
+          </div>
           <button type="button" onclick="openView('meals')"
-            class="rounded-2xl bg-blush-50/90 hover:bg-blush-100/80 border border-blush-200/80 p-3 text-left transition cursor-pointer">
-            <span class="text-[11px] font-semibold text-warmmuted block">Calories</span>
-            <span class="text-base sm:text-lg font-extrabold text-blush-700 mt-0.5 block">
-              <span id="snapCalories">0</span> <span class="text-[11px] font-bold">kcal</span>
-            </span>
-          </button>
-
-          <button type="button" onclick="openView('water')"
-            class="rounded-2xl bg-cookie-50 hover:bg-cookie-100 border border-cookie-200 p-3 text-left transition cursor-pointer">
-            <span class="text-[11px] font-semibold text-warmmuted block">Water</span>
-            <span class="text-base sm:text-lg font-extrabold text-rosewood mt-0.5 block">
-              <span id="snapWater">0</span> / 8 <span class="text-[11px] font-bold">glasses</span>
-            </span>
-          </button>
-
-          <button type="button" onclick="openView('water')"
-            class="rounded-2xl bg-blush-50/90 hover:bg-blush-100/80 border border-blush-200/80 p-3 text-left transition cursor-pointer">
-            <span class="text-[11px] font-semibold text-warmmuted block">Tummy</span>
-            <span id="snapTummy" class="text-xs sm:text-sm font-extrabold text-rosewood mt-1 block truncate">
-              Not Marked
-            </span>
-          </button>
-        </div>
-      </section>
-
-      <!-- CLUTTER-FREE 8-ICON SERVICE GRID (3 cols on compact mobile, 4 cols on sm/desktop) -->
-      <section class="bg-white rounded-3xl p-4 sm:p-6 border border-blush-200/90 shadow-card">
-        <div class="flex items-center justify-between mb-4 px-1">
-          <h2 class="text-sm font-extrabold text-rosewood">What would you like to check?</h2>
-          <span class="text-[11px] font-semibold text-warmmuted">Tap any icon</span>
-        </div>
-
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-5 lg:gap-6">
-          <!-- 1. Meals & Calories -->
-          <button type="button" onclick="openView('meals')" class="hub-tile flex flex-col items-center text-center p-3.5 sm:p-4 rounded-3xl bg-blush-50/45 border border-blush-100 hover:bg-blush-50/90 cursor-pointer group">
-            <div class="w-16 h-16 sm:w-18 sm:h-18 rounded-full bg-blush-100 border border-blush-200 flex items-center justify-center text-2xl sm:text-3xl shadow-sm group-hover:scale-105 transition">
-              🌸
-            </div>
-            <span class="mt-2.5 text-sm sm:text-sm font-bold text-rosewood leading-snug">Meals &amp; Calories</span>
-          </button>
-
-          <!-- 2. Water & Tummy -->
-          <button type="button" onclick="openView('water')" class="hub-tile flex flex-col items-center text-center p-3.5 sm:p-4 rounded-3xl bg-blush-50/45 border border-blush-100 hover:bg-blush-50/90 cursor-pointer group">
-            <div class="w-16 h-16 sm:w-18 sm:h-18 rounded-full bg-sky-50 border border-sky-200 flex items-center justify-center text-2xl sm:text-3xl shadow-sm group-hover:scale-105 transition">
-              💧
-            </div>
-            <span class="mt-2.5 text-sm sm:text-sm font-bold text-rosewood leading-snug">Water &amp; Tummy</span>
-          </button>
-
-          <!-- 3. Gentle Movement -->
-          <button type="button" onclick="openView('movement')" class="hub-tile flex flex-col items-center text-center p-3.5 sm:p-4 rounded-3xl bg-blush-50/45 border border-blush-100 hover:bg-blush-50/90 cursor-pointer group">
-            <div class="w-16 h-16 sm:w-18 sm:h-18 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center text-2xl sm:text-3xl shadow-sm group-hover:scale-105 transition">
-              🧘‍♀️
-            </div>
-            <span class="mt-2.5 text-sm sm:text-sm font-bold text-rosewood leading-snug">Gentle Movement</span>
-          </button>
-
-          <!-- 4. Faith & Prayer -->
-          <button type="button" onclick="openView('faith')" class="hub-tile flex flex-col items-center text-center p-3.5 sm:p-4 rounded-3xl bg-blush-50/45 border border-blush-100 hover:bg-blush-50/90 cursor-pointer group">
-            <div class="w-16 h-16 sm:w-18 sm:h-18 rounded-full bg-amber-50 border border-amber-200 flex items-center justify-center text-2xl sm:text-3xl shadow-sm group-hover:scale-105 transition">
-              🌙
-            </div>
-            <span class="mt-2.5 text-sm sm:text-sm font-bold text-rosewood leading-snug">Faith &amp; Prayer</span>
-          </button>
-
-          <!-- 5. Noor AI Scan -->
-          <button type="button" onclick="openView('ai')" class="hub-tile flex flex-col items-center text-center p-3.5 sm:p-4 rounded-3xl bg-blush-50/45 border border-blush-100 hover:bg-blush-50/90 cursor-pointer group">
-            <div class="w-16 h-16 sm:w-18 sm:h-18 rounded-full bg-purple-50 border border-purple-200 flex items-center justify-center text-2xl sm:text-3xl shadow-sm group-hover:scale-105 transition">
-              ✨
-            </div>
-            <span class="mt-2.5 text-sm sm:text-sm font-bold text-rosewood leading-snug">Noor AI Scan</span>
-          </button>
-
-          <!-- 6. Monthly Report -->
-          <button type="button" onclick="openView('report')" class="hub-tile flex flex-col items-center text-center p-3.5 sm:p-4 rounded-3xl bg-blush-50/45 border border-blush-100 hover:bg-blush-50/90 cursor-pointer group">
-            <div class="w-16 h-16 sm:w-18 sm:h-18 rounded-full bg-cookie-100 border border-cookie-300 flex items-center justify-center text-2xl sm:text-3xl shadow-sm group-hover:scale-105 transition">
-              📅
-            </div>
-            <span class="mt-2.5 text-sm sm:text-sm font-bold text-rosewood leading-snug">Monthly Report</span>
-          </button>
-
-          <!-- 7. Food Menu -->
-          <button type="button" onclick="openView('menu')" class="hub-tile flex flex-col items-center text-center p-3.5 sm:p-4 rounded-3xl bg-blush-50/45 border border-blush-100 hover:bg-blush-50/90 cursor-pointer group">
-            <div class="w-16 h-16 sm:w-18 sm:h-18 rounded-full bg-rose-50 border border-rose-200 flex items-center justify-center text-2xl sm:text-3xl shadow-sm group-hover:scale-105 transition">
-              🍓
-            </div>
-            <span class="mt-2.5 text-sm sm:text-sm font-bold text-rosewood leading-snug">Food Menu</span>
-          </button>
-
-          <!-- 8. Account & Sync -->
-          <button type="button" onclick="openView('account')" class="hub-tile flex flex-col items-center text-center p-3.5 sm:p-4 rounded-3xl bg-blush-50/45 border border-blush-100 hover:bg-blush-50/90 cursor-pointer group">
-            <div class="w-16 h-16 sm:w-18 sm:h-18 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-2xl sm:text-3xl shadow-sm group-hover:scale-105 transition">
-              🔐
-            </div>
-            <span class="mt-2.5 text-sm sm:text-sm font-bold text-rosewood leading-snug">Account &amp; Sync</span>
-          </button>
-        </div>
-      </section>
-
-      <!-- Gentle Daily Reminder & Quick Wellness Summary Grid -->
-      <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="bg-cookie-50 rounded-3xl p-4 sm:p-5 border border-cookie-200 flex items-center gap-3.5">
-          <div class="w-11 h-11 rounded-2xl bg-white border border-cookie-200 flex items-center justify-center text-xl shrink-0">
-            🌷
-          </div>
-          <div class="min-w-0 flex-1">
-            <p class="text-xs font-extrabold text-rosewood">Gentle Daily Tip</p>
-            <p id="dailyTipText" class="text-xs text-warmmuted mt-0.5 leading-relaxed">
-              Pair iron-rich greens or dal with lemon or guava so your body absorbs iron easily and keeps digestion smooth.
-            </p>
-          </div>
-        </div>
-
-        <div class="bg-white rounded-3xl p-4 sm:p-5 border border-blush-200/90 shadow-card flex items-center justify-between gap-3">
-          <div class="min-w-0">
-            <p class="text-xs font-extrabold text-rosewood">Today's Prayer &amp; Movement</p>
-            <p id="homeRoutineSummary" class="text-xs text-warmmuted mt-0.5">
-              0 / 5 Prayers • 0 / 4 Gentle Steps • 0 Dhikr
-            </p>
-          </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <button type="button" onclick="openView('faith')"
-              class="px-3 py-2 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 text-xs font-bold transition cursor-pointer">
-              🌙 Prayer
-            </button>
-            <button type="button" onclick="openView('movement')"
-              class="px-3 py-2 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-900 text-xs font-bold transition cursor-pointer">
-              🧘‍♀️ Move
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- Bottom Sticky Action Card (Inspired by modern mobile apps) -->
-      <div class="fixed bottom-0 inset-x-0 z-20 bg-gradient-to-t from-blush-50 via-blush-50/95 to-transparent pt-3 pb-4 px-4">
-        <div class="w-full max-w-6xl mx-auto rounded-3xl bg-gradient-to-r from-blush-500 to-blush-600 text-white p-3.5 sm:px-5 shadow-float flex items-center justify-between gap-3">
-          <div class="min-w-0">
-            <p class="text-xs sm:text-sm font-extrabold truncate">Ready for your gentle daily check?</p>
-            <p class="text-[11px] text-blush-100 truncate">Get instant feedback on today's meals, iron &amp; tummy comfort</p>
-          </div>
-          <button type="button" onclick="openViewAndScanToday()"
-            class="px-4 py-2.5 rounded-2xl bg-white text-blush-600 hover:bg-blush-50 text-xs sm:text-sm font-extrabold shadow-sm transition shrink-0 cursor-pointer">
-            ✨ Today's AI Check
+            class="w-full py-3 rounded-2xl bg-white text-blush-600 hover:bg-blush-50 text-sm font-extrabold shadow-sm transition cursor-pointer">
+            + Log Today's Meal &amp; Wellness
           </button>
         </div>
       </div>
@@ -1323,11 +1276,11 @@
       document.getElementById('snapWater').textContent = day.water || 0;
 
       const tummyLabels = {
-        cleared: 'Cleared ✅',
-        little: 'A Little 🌤️',
-        not_yet: 'Not Yet 🌸'
+        cleared: 'Cleared',
+        little: 'A Little',
+        not_yet: 'Not Yet'
       };
-      document.getElementById('snapTummy').textContent = tummyLabels[day.tummy] || 'Not Marked';
+      document.getElementById('snapTummy').textContent = tummyLabels[day.tummy] || 'Tummy Check';
 
       const dayIndex = dateObj.getDate() % GENTLE_TIPS.length;
       document.getElementById('dailyTipText').textContent = GENTLE_TIPS[dayIndex];
