@@ -2,9 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <meta name="theme-color" content="#e55f85" />
-  <title>Afsana's Daily Life — Daily Wellness &amp; Meal Journal</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Afsana's Daily Life" />
+  <title>Afsana's Daily Life — Wellness &amp; Meal Journal</title>
 
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -13,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
 
@@ -36,7 +39,6 @@
               600: '#cc416a',
               700: '#a82d52',
               800: '#8a2645',
-              900: '#72233c',
             },
             cookie: {
               50: '#fdf7f2',
@@ -48,9 +50,9 @@
             warmmuted: '#8c6572',
           },
           boxShadow: {
-            soft: '0 8px 30px -10px rgba(219, 112, 147, 0.16)',
-            card: '0 4px 20px -6px rgba(180, 83, 117, 0.09)',
-            glow: '0 0 0 3px rgba(247, 138, 168, 0.22)',
+            soft: '0 10px 30px -10px rgba(219, 112, 147, 0.18)',
+            card: '0 4px 18px -4px rgba(180, 83, 117, 0.08)',
+            float: '0 14px 32px -8px rgba(229, 95, 133, 0.28)',
           },
         },
       },
@@ -58,95 +60,65 @@
   </script>
 
   <style>
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
     }
 
     body {
-      background: linear-gradient(160deg, #fff7f9 0%, #fdf6f0 52%, #fff3f7 100%);
+      background: linear-gradient(165deg, #fff7f9 0%, #fdf6f0 50%, #fff2f6 100%);
       color: #4a2330;
       font-family: 'Plus Jakarta Sans', 'Nunito', sans-serif;
       min-height: 100vh;
       overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    /* Custom subtle scrollbars */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
     }
     ::-webkit-scrollbar-track {
       background: #fff2f6;
-      border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb {
       background: #f5bfd0;
       border-radius: 9999px;
     }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #e796b1;
-    }
 
-    /* Smooth check transition */
-    .tick-box {
-      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-    .tick-box:active {
-      transform: scale(0.9);
-    }
-
-    /* Gentle floating/levitating animation */
     @keyframes gentleFloat {
-      0%, 100% {
-        transform: translateY(0px) rotate(0deg);
-      }
-      50% {
-        transform: translateY(-10px) rotate(0.6deg);
-      }
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
     }
     .float-slow {
-      animation: gentleFloat 4.8s ease-in-out infinite;
+      animation: gentleFloat 4.6s ease-in-out infinite;
     }
 
-    @keyframes softShadowPulse {
-      0%, 100% {
-        transform: scale(1);
-        opacity: 0.45;
-      }
-      50% {
-        transform: scale(0.84);
-        opacity: 0.25;
-      }
+    @keyframes shadowPulse {
+      0%, 100% { transform: scale(1); opacity: 0.42; }
+      50% { transform: scale(0.84); opacity: 0.22; }
     }
     .levitate-shadow {
-      animation: softShadowPulse 4.8s ease-in-out infinite;
+      animation: shadowPulse 4.6s ease-in-out infinite;
     }
 
-    /* Gentle pose breathing animation for SVG demo */
-    @keyframes poseBreathe {
-      0%, 100% {
-        transform: translateY(0px) scale(1);
-      }
-      50% {
-        transform: translateY(-3px) scale(1.02);
-      }
+    @keyframes breatheRing {
+      0%, 100% { transform: scale(0.88); opacity: 0.75; }
+      50% { transform: scale(1.12); opacity: 1; }
     }
-    .pose-animate {
-      transform-origin: center bottom;
-      animation: poseBreathe 3.8s ease-in-out infinite;
+    .breathe-active {
+      animation: breatheRing 8s ease-in-out infinite;
     }
 
-    /* Subtle floating rose petals across canvas */
     @keyframes petalDrift {
       0% {
         transform: translate3d(0, -10vh, 0) rotate(0deg);
         opacity: 0;
       }
       12% {
-        opacity: 0.65;
+        opacity: 0.68;
       }
       88% {
-        opacity: 0.55;
+        opacity: 0.56;
       }
       100% {
         transform: translate3d(var(--petal-sway, 42px), 106vh, 0) rotate(var(--petal-rot, 240deg));
@@ -164,111 +136,114 @@
       animation: petalDrift var(--petal-dur, 14s) linear var(--petal-delay, 0s) infinite;
     }
 
-    /* Custom checkbox styling */
-    .rose-checkbox:checked {
-      background-color: #e55f85;
-      border-color: #e55f85;
+    .hub-tile {
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+    }
+    .hub-tile:active {
+      transform: scale(0.94);
     }
   </style>
 </head>
-<body class="bg-blush-50 text-rosewood antialiased selection:bg-blush-200 selection:text-blush-900">
-  <!-- Subtle Floating Rose Petals Layer -->
+<body class="bg-blush-50 text-rosewood antialiased selection:bg-blush-200 selection:text-blush-800">
+
+  <!-- Subtle Floating Rose Petals Layer Across All Screens -->
   <div id="rosePetalsLayer" class="fixed inset-0 pointer-events-none overflow-hidden z-[5]" aria-hidden="true"></div>
 
-  <!-- ==================== EMAIL & PASSWORD LOGIN GATE ==================== -->
+  <!-- Non-Blocking Toast Banner -->
+  <div id="toastBanner" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 hidden opacity-0 transition-opacity duration-200 pointer-events-none">
+    <div class="bg-rosewood text-white px-4 py-2.5 rounded-full shadow-lg text-xs sm:text-sm font-semibold flex items-center gap-2 whitespace-nowrap">
+      <span>🌸</span>
+      <span id="toastText">Saved</span>
+    </div>
+  </div>
+
+  <!-- ==================== 1. PRIVATE LOGIN GATE ==================== -->
   <div id="authGateOverlay" class="fixed inset-0 z-40 overflow-y-auto bg-gradient-to-br from-blush-100/95 via-cookie-50/95 to-blush-50/95 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="w-full max-w-4xl rounded-3xl bg-white/95 border border-blush-200 shadow-soft overflow-hidden grid grid-cols-1 md:grid-cols-12">
-      <!-- Left Floating Portrait Showcase -->
-      <div class="md:col-span-5 bg-gradient-to-b from-blush-100 via-cookie-100/70 to-blush-50 pt-8 pb-6 px-6 flex flex-col items-center justify-center text-center border-b md:border-b-0 md:border-r border-blush-200/80">
-        <div class="relative w-36 h-44 sm:w-44 sm:h-52 pt-4 flex items-center justify-center">
+    <div class="w-full max-w-4xl rounded-3xl bg-white border border-blush-200 shadow-soft overflow-hidden grid grid-cols-1 md:grid-cols-12">
+
+      <!-- Left Portrait Showcase -->
+      <div class="md:col-span-5 bg-gradient-to-b from-blush-100 via-cookie-100/70 to-blush-50 pt-7 pb-6 px-6 flex flex-col items-center justify-center text-center border-b md:border-b-0 md:border-r border-blush-200">
+        <div class="relative w-36 h-44 sm:w-44 sm:h-52 flex items-center justify-center">
           <img
             src="https://raw.githubusercontent.com/MrPeralal/afsana-s-life/main/Meditating%20Woman%20in%20Pink%20Hijab%20Cutout.png"
             alt="Afsana meditating in a pink hijab"
-            class="max-h-full w-auto object-contain object-center translate-y-2 float-slow drop-shadow-[0_12px_16px_rgba(180,75,112,0.22)] select-none"
+            class="max-h-full w-auto object-contain float-slow drop-shadow-[0_12px_16px_rgba(180,75,112,0.22)] select-none"
             onerror="this.style.display='none'; document.getElementById('authPortraitFallback').classList.remove('hidden');"
           />
-          <div id="authPortraitFallback" class="hidden float-slow flex flex-col items-center justify-center p-4 rounded-3xl bg-white/80 border border-blush-200">
+          <div id="authPortraitFallback" class="hidden float-slow flex flex-col items-center justify-center p-5 rounded-3xl bg-white/90 border border-blush-200">
             <span class="text-5xl">🧘‍♀️</span>
-            <span class="text-xs font-bold text-rosewood mt-1">Afsana's Daily Life</span>
+            <span class="text-xs font-bold text-rosewood mt-2">Afsana's Daily Life</span>
           </div>
         </div>
         <div class="w-24 h-2.5 rounded-full bg-blush-400/40 blur-sm levitate-shadow mt-1"></div>
         <h2 class="font-serif text-xl sm:text-2xl font-bold text-rosewood mt-3">Afsana's Daily Life</h2>
-        <p class="text-xs text-warmmuted mt-1.5 leading-relaxed">
-          Private rose &amp; cookie sanctuary for daily meals, calories, gentle movement, prayer pauses, reminders, and Noor AI.
+        <p class="text-xs text-warmmuted mt-1.5 leading-relaxed max-w-xs">
+          A gentle rose &amp; cookie sanctuary for meals, hydration, tummy comfort, movement, prayer, and Noor AI care.
         </p>
       </div>
 
-      <!-- Right Email & Password Login Form -->
+      <!-- Right Sign-In Form -->
       <div class="md:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-5">
         <div class="space-y-4">
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blush-100 text-blush-700 text-xs font-bold border border-blush-200">
               <span>🔐</span>
-              <span>Private Account Sign In</span>
+              <span>Private Sanctuary</span>
             </span>
-            <span id="authSyncBadge" class="text-[11px] font-semibold text-warmmuted">
-              Cloud Sync Ready
-            </span>
+            <span id="authSyncBadge" class="text-[11px] font-semibold text-warmmuted">Local &amp; Cloud Ready</span>
           </div>
 
           <div>
             <h1 class="font-serif text-2xl sm:text-3xl font-bold text-rosewood">Welcome Back, Afsana</h1>
             <p class="text-xs sm:text-sm text-warmmuted mt-1">
-              Sign in with your authorized email and password. After logging in, you can set your own personal password and change it anytime.
+              Sign in with your authorized email and password. You can personalize your password anytime inside Account &amp; Sync.
             </p>
           </div>
 
-          <form id="loginForm" class="space-y-3.5">
+          <form id="loginForm" onsubmit="handleLoginSubmit(event)" class="space-y-3.5">
             <div>
-              <label for="loginEmailInput" class="block text-xs font-bold text-rosewood mb-1">
-                Authorized Email
-              </label>
+              <label for="loginEmailInput" class="block text-xs font-bold text-rosewood mb-1">Email Address</label>
               <input
                 type="email"
                 id="loginEmailInput"
                 required
-                placeholder="mim008887@gmail.com"
-                class="w-full rounded-2xl bg-blush-50/80 border border-blush-200 focus:bg-white focus:border-blush-400 focus:outline-none px-4 py-2.5 text-sm text-rosewood"
+                autocomplete="email"
+                placeholder="Enter your email address"
+                class="w-full rounded-2xl bg-blush-50/80 border border-blush-200 focus:bg-white focus:border-blush-400 focus:outline-none px-4 py-3 text-sm text-rosewood"
               />
             </div>
 
             <div>
-              <div class="flex items-center justify-between mb-1">
-                <label for="loginPasswordInput" class="block text-xs font-bold text-rosewood">
-                  Password
-                </label>
-                <span class="text-[11px] text-warmmuted">Starter password: <code class="font-bold text-blush-700">ummah100</code></span>
-              </div>
+              <label for="loginPasswordInput" class="block text-xs font-bold text-rosewood mb-1">Password</label>
               <input
                 type="password"
                 id="loginPasswordInput"
                 required
+                autocomplete="current-password"
                 placeholder="Enter your password"
-                class="w-full rounded-2xl bg-blush-50/80 border border-blush-200 focus:bg-white focus:border-blush-400 focus:outline-none px-4 py-2.5 text-sm text-rosewood"
+                class="w-full rounded-2xl bg-blush-50/80 border border-blush-200 focus:bg-white focus:border-blush-400 focus:outline-none px-4 py-3 text-sm text-rosewood"
               />
             </div>
 
-            <p id="loginErrorMsg" class="hidden text-xs font-semibold text-blush-700 bg-blush-100 border border-blush-300 rounded-xl px-3 py-2"></p>
+            <p id="loginErrorMsg" class="hidden text-xs font-semibold text-blush-700 bg-blush-100 border border-blush-300 rounded-xl px-3.5 py-2.5"></p>
 
             <button
               type="submit"
-              id="loginSubmitBtn"
-              class="w-full py-3 rounded-2xl bg-blush-500 hover:bg-blush-600 text-white text-sm font-bold shadow-card transition"
+              class="w-full py-3.5 rounded-2xl bg-blush-500 hover:bg-blush-600 text-white text-sm font-bold shadow-card transition cursor-pointer"
             >
-              Sign In &amp; Sync Diary
+              Open My Daily Journal
             </button>
           </form>
         </div>
 
-        <div class="pt-3 border-t border-blush-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-warmmuted">
-          <span>Restricted to <strong class="text-rosewood">mim008887@gmail.com</strong></span>
+        <div class="pt-3 border-t border-blush-100 flex flex-wrap items-center justify-between gap-2 text-xs text-warmmuted">
+          <span class="font-semibold text-rosewood/80">🌸 Private Personal Sanctuary</span>
           <div class="flex items-center gap-3">
-            <button type="button" id="authDirectDownloadBtn" class="font-bold text-rosewood hover:text-blush-700 underline underline-offset-2">
+            <button type="button" onclick="downloadOfflineAppFile()" class="font-bold text-rosewood hover:text-blush-600 underline underline-offset-2 cursor-pointer">
               ⬇️ Download App
             </button>
-            <button type="button" id="authInstallAppBtn" class="font-bold text-blush-600 hover:text-blush-700 underline underline-offset-2">
-              📲 Install App (PWA)
+            <button type="button" onclick="openInstallModal()" class="font-bold text-blush-600 hover:text-blush-700 underline underline-offset-2 cursor-pointer">
+              📲 Install PWA
             </button>
           </div>
         </div>
@@ -276,209 +251,1855 @@
     </div>
   </div>
 
-  <!-- ==================== FIRST-TIME PERSONAL PASSWORD SETUP MODAL ==================== -->
+  <!-- ==================== FIRST-TIME PERSONAL PASSWORD MODAL ==================== -->
   <div id="firstTimePasswordModal" class="hidden fixed inset-0 z-50 bg-rosewood/45 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="w-full max-w-md rounded-3xl bg-white border border-blush-200 shadow-soft p-6 space-y-4">
       <div class="flex items-center justify-between">
-        <span class="px-3 py-1 rounded-full bg-blush-100 text-blush-700 text-xs font-bold">
-          🌷 Personalize Your Password
-        </span>
-        <button type="button" id="skipFirstPasswordBtn" class="text-xs font-semibold text-warmmuted hover:text-rosewood">
+        <span class="px-3 py-1 rounded-full bg-blush-100 text-blush-700 text-xs font-bold">🌷 Set Personal Password</span>
+        <button type="button" onclick="closeFirstTimePasswordModal()" class="text-xs font-semibold text-warmmuted hover:text-rosewood cursor-pointer">
           Later
         </button>
       </div>
       <div>
-        <h3 class="font-serif text-xl font-bold text-rosewood">Set Your Own Password</h3>
+        <h3 class="font-serif text-xl font-bold text-rosewood">Make It Truly Yours</h3>
         <p class="text-xs text-warmmuted mt-1 leading-relaxed">
-          You signed in with the starter password. Choose a personal password you prefer—it will sync to your Google Sheet so you can use it on any device.
+          You signed in with the starter password. Set a personal password now (or change it anytime in Account &amp; Sync).
         </p>
       </div>
-      <form id="firstTimePasswordForm" class="space-y-3">
+      <form onsubmit="handleFirstTimePasswordSave(event)" class="space-y-3">
         <div>
-          <label for="newPersonalPassInput" class="block text-xs font-bold text-rosewood mb-1">
-            New Personal Password (min. 6 chars)
-          </label>
-          <input
-            type="password"
-            id="newPersonalPassInput"
-            required
-            minlength="6"
-            placeholder="Enter your new password"
-            class="w-full rounded-2xl bg-blush-50 border border-blush-200 focus:bg-white focus:border-blush-400 focus:outline-none px-4 py-2.5 text-sm text-rosewood"
-          />
+          <label for="newPersonalPassInput" class="block text-xs font-bold text-rosewood mb-1">New Password (min. 6 characters)</label>
+          <input type="password" id="newPersonalPassInput" required minlength="6" placeholder="Enter new password"
+            class="w-full rounded-2xl bg-blush-50 border border-blush-200 focus:bg-white focus:border-blush-400 focus:outline-none px-4 py-2.5 text-sm text-rosewood" />
         </div>
         <div>
-          <label for="confirmPersonalPassInput" class="block text-xs font-bold text-rosewood mb-1">
-            Confirm New Password
-          </label>
-          <input
-            type="password"
-            id="confirmPersonalPassInput"
-            required
-            minlength="6"
-            placeholder="Re-enter your new password"
-            class="w-full rounded-2xl bg-blush-50 border border-blush-200 focus:bg-white focus:border-blush-400 focus:outline-none px-4 py-2.5 text-sm text-rosewood"
-          />
+          <label for="confirmPersonalPassInput" class="block text-xs font-bold text-rosewood mb-1">Confirm Password</label>
+          <input type="password" id="confirmPersonalPassInput" required minlength="6" placeholder="Re-enter new password"
+            class="w-full rounded-2xl bg-blush-50 border border-blush-200 focus:bg-white focus:border-blush-400 focus:outline-none px-4 py-2.5 text-sm text-rosewood" />
         </div>
         <p id="firstPassErrorMsg" class="hidden text-xs font-semibold text-blush-700 bg-blush-100 rounded-xl px-3 py-2"></p>
-        <button
-          type="submit"
-          class="w-full py-2.5 rounded-2xl bg-blush-500 hover:bg-blush-600 text-white text-sm font-bold shadow-card transition"
-        >
-          Save Personal Password
+        <button type="submit" class="w-full py-3 rounded-2xl bg-blush-500 hover:bg-blush-600 text-white text-sm font-bold shadow-card transition cursor-pointer">
+          Save My Password
         </button>
       </form>
     </div>
   </div>
 
-  <!-- ==================== PWA INSTALL GUIDE & DOWNLOAD MODAL ==================== -->
+  <!-- ==================== PWA INSTALL & DOWNLOAD MODAL ==================== -->
   <div id="pwaInstallModal" class="hidden fixed inset-0 z-50 bg-rosewood/45 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="w-full max-w-lg rounded-3xl bg-white border border-blush-200 shadow-soft p-6 space-y-4">
       <div class="flex items-center justify-between">
         <h3 class="font-serif text-xl font-bold text-rosewood flex items-center gap-2">
           <span>📲</span>
-          <span>Install or Download App</span>
+          <span>Install or Download Mobile App</span>
         </h3>
-        <button type="button" id="closePwaModalBtn" class="w-8 h-8 rounded-xl bg-blush-50 hover:bg-blush-100 text-rosewood font-bold">
+        <button type="button" onclick="closeInstallModal()" class="w-8 h-8 rounded-xl bg-blush-50 hover:bg-blush-100 text-rosewood font-bold cursor-pointer">
           ✕
         </button>
       </div>
+
       <p class="text-xs sm:text-sm text-warmmuted leading-relaxed">
-        Add Afsana's Daily Life to your mobile home screen like a real app, or download the offline app file directly to your phone.
+        Install <strong>Afsana's Daily Life</strong> onto your phone's Home Screen for a full-screen native app experience, or download the offline file directly.
       </p>
 
-      <!-- Direct One-Tap Download Box -->
-      <div class="rounded-2xl bg-blush-100/85 border border-blush-200 p-3.5 text-xs text-rosewood flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+      <!-- Direct 1-Tap Offline App Download -->
+      <div class="rounded-2xl bg-blush-100/80 border border-blush-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <p class="font-bold text-blush-800">Direct Phone Download:</p>
-          <p class="text-rosewood/85">Save <code class="font-bold">Afsanas-Daily-Life-App.html</code> straight to your Downloads folder.</p>
+          <p class="text-xs font-extrabold text-blush-800">1-Click Direct Download</p>
+          <p class="text-[11px] text-rosewood/80 mt-0.5">Saves <code class="font-bold">Afsanas-Daily-Life-App.html</code> to your Downloads folder.</p>
         </div>
-        <button type="button" id="modalDownloadAppFileBtn" class="px-4 py-2.5 rounded-xl bg-rosewood hover:bg-blush-800 text-white text-xs font-bold shadow-card transition shrink-0">
-          ⬇️ Download App File
+        <button type="button" onclick="downloadOfflineAppFile()"
+          class="px-4 py-2.5 rounded-xl bg-rosewood hover:bg-blush-800 text-white text-xs font-bold shadow-card transition shrink-0 cursor-pointer">
+          ⬇️ Download App (.html)
         </button>
       </div>
 
-      <div class="space-y-3 text-xs text-rosewood">
+      <!-- Native PWA Install Button (when supported by browser) -->
+      <div id="nativeInstallCard" class="hidden rounded-2xl bg-emerald-50 border border-emerald-200 p-4 flex items-center justify-between gap-3">
+        <div>
+          <p class="text-xs font-extrabold text-emerald-900">Ready for Home Screen Install</p>
+          <p class="text-[11px] text-emerald-700 mt-0.5">Tap Install App to add the icon directly to your phone.</p>
+        </div>
+        <button type="button" onclick="triggerNativePwaInstall()"
+          class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-card transition shrink-0 cursor-pointer">
+          Install App
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-rosewood">
         <div class="rounded-2xl bg-blush-50 border border-blush-200 p-3.5 space-y-1">
-          <p class="font-bold text-blush-700">Android / Chrome (Install as Home Screen App):</p>
-          <p>Tap <strong>Install Now</strong> below if shown, or tap Chrome's <strong>⋮ menu</strong> → <strong>Add to Home screen</strong> / <strong>Install app</strong>.</p>
+          <p class="font-bold text-blush-700">Android (Chrome):</p>
+          <p class="text-[11px] leading-relaxed">Tap browser menu <strong>⋮</strong> → <strong>Add to Home screen</strong> or <strong>Install app</strong>.</p>
         </div>
         <div class="rounded-2xl bg-cookie-50 border border-cookie-200 p-3.5 space-y-1">
           <p class="font-bold text-rosewood">iPhone / iPad (Safari):</p>
-          <p>Tap the <strong>Share</strong> icon (square with arrow up) in Safari → scroll down and tap <strong>Add to Home Screen</strong> → tap <strong>Add</strong>.</p>
+          <p class="text-[11px] leading-relaxed">Tap <strong>Share</strong> icon → scroll down and tap <strong>Add to Home Screen</strong>.</p>
         </div>
       </div>
 
-      <div class="flex justify-end gap-2 pt-1">
-        <button type="button" id="triggerNativeInstallBtn" class="hidden px-4 py-2 rounded-2xl bg-blush-500 hover:bg-blush-600 text-white text-xs font-bold shadow-card transition">
-          Install Now
-        </button>
-        <button type="button" id="donePwaModalBtn" class="px-4 py-2 rounded-2xl bg-blush-100 hover:bg-blush-200 text-blush-700 text-xs font-bold transition">
-          Close
+      <div class="flex justify-end">
+        <button type="button" onclick="closeInstallModal()" class="px-5 py-2 rounded-2xl bg-blush-100 hover:bg-blush-200 text-blush-700 text-xs font-bold transition cursor-pointer">
+          Done
         </button>
       </div>
     </div>
   </div>
 
   <!-- ==================== MAIN APP SHELL ==================== -->
-  <div id="app" class="relative z-10 min-h-screen w-full flex flex-col">
-    <!-- Top Header Bar -->
-    <header class="sticky top-0 z-30 w-full bg-white/88 backdrop-blur-md border-b border-blush-200/80">
-      <div class="w-full max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
-        <!-- Left Brand & Sync Pill -->
+  <div id="mainAppShell" class="hidden relative z-10 min-h-screen flex flex-col">
+
+    <!-- MINIMAL TOP HEADER WITH FLOATING PORTRAIT ON EVERY PAGE -->
+    <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-blush-200/80">
+      <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+        <!-- Left: Brand or Back Button + Floating Portrait -->
         <div class="flex items-center gap-2 min-w-0">
-          <div class="w-9 h-9 rounded-2xl bg-blush-100 border border-blush-200 flex items-center justify-center text-lg shrink-0">
-            🌹
-          </div>
-          <div class="min-w-0">
-            <span class="font-serif text-sm sm:text-base font-bold text-rosewood truncate block">
-              Afsana's Daily Life
-            </span>
-            <span id="headerSyncStatus" class="text-[10px] font-semibold text-warmmuted truncate block">
-              Synced with Google Sheet
-            </span>
+          <div id="headerLeftArea" class="flex items-center gap-2 min-w-0">
+            <!-- Populated dynamically by renderHeader() -->
           </div>
         </div>
 
-        <!-- Desktop Navigation Pills -->
-        <nav class="hidden xl:flex items-center gap-1 bg-blush-50 p-1 rounded-2xl border border-blush-200/80 shrink-0" aria-label="Primary Navigation">
-          <button data-nav="tracker" class="nav-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 whitespace-nowrap">
-            <span>🌸</span><span>Meals &amp; Calories</span>
-          </button>
-          <button data-nav="movement" class="nav-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 whitespace-nowrap">
-            <span>🧘‍♀️</span><span>Gentle Movement</span>
-          </button>
-          <button data-nav="faith" class="nav-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 whitespace-nowrap">
-            <span>🌙</span><span>Faith &amp; Reflection</span>
-          </button>
-          <button data-nav="ai" class="nav-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 whitespace-nowrap">
-            <span>✨</span><span>AI Friend &amp; Scan</span>
-          </button>
-          <button data-nav="history" class="nav-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 whitespace-nowrap">
-            <span>📅</span><span>History &amp; Monthly</span>
-          </button>
-          <button data-nav="library" class="nav-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 whitespace-nowrap">
-            <span>🍓</span><span>Menu &amp; Account</span>
-          </button>
-        </nav>
+        <!-- Right: Floating Portrait Showcase, Sync Status & Install App Button -->
+        <div class="flex items-center gap-2 shrink-0">
 
-        <!-- Right Compact Menu / Quick Actions -->
-        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 relative">
-          <button
-            type="button"
-            id="headerInstallAppBtn"
-            class="px-2.5 py-2 rounded-xl bg-cookie-100 hover:bg-cookie-200/80 text-rosewood border border-cookie-300/80 text-xs font-bold transition flex items-center gap-1"
-            title="Install or Download Mobile App"
-          >
+
+          <span id="syncStatusBadge" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blush-50 border border-blush-200 text-[11px] font-semibold text-warmmuted">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span id="syncStatusText">Saved Locally</span>
+          </span>
+
+          <button type="button" onclick="openInstallModal()"
+            class="px-3 py-2 rounded-full bg-blush-500 hover:bg-blush-600 text-white text-xs font-bold shadow-card transition flex items-center gap-1 cursor-pointer">
             <span>📲</span>
-            <span class="hidden sm:inline">Download / App</span>
+            <span class="hidden sm:inline">Install App</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== VIEW 0: CLEAN ICON-GRID HOME HUB ==================== -->
+    <main id="view-home" class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-28 space-y-5">
+
+      <!-- Date Switcher & Compact Today's Snapshot Bar -->
+      <section class="bg-white rounded-3xl p-4 sm:p-5 border border-blush-200/90 shadow-card space-y-4">
+        <!-- Date Navigation Row -->
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-blush-500">Daily Wellness Hub</p>
+            <h1 id="homeDateTitle" class="font-serif text-lg sm:text-xl font-bold text-rosewood">Today</h1>
+          </div>
+          <div class="flex items-center bg-blush-50 border border-blush-200 rounded-full p-1 gap-1">
+            <button type="button" onclick="changeSelectedDate(-1)" aria-label="Previous day"
+              class="w-8 h-8 rounded-full hover:bg-white text-rosewood font-bold text-sm flex items-center justify-center transition cursor-pointer">
+              ‹
+            </button>
+            <input type="date" id="homeDatePicker" onchange="setSelectedDate(this.value)"
+              class="bg-transparent text-xs font-bold text-rosewood focus:outline-none cursor-pointer px-1" />
+            <button type="button" onclick="jumpToToday()"
+              class="px-2.5 py-1 rounded-full bg-white text-[11px] font-bold text-blush-600 shadow-sm hover:bg-blush-100 transition cursor-pointer">
+              Today
+            </button>
+            <button type="button" onclick="changeSelectedDate(1)" aria-label="Next day"
+              class="w-8 h-8 rounded-full hover:bg-white text-rosewood font-bold text-sm flex items-center justify-center transition cursor-pointer">
+              ›
+            </button>
+          </div>
+        </div>
+
+        <!-- Compact 3-Metric Snapshot Pill Row -->
+        <div class="grid grid-cols-3 gap-2.5">
+          <button type="button" onclick="openView('meals')"
+            class="rounded-2xl bg-blush-50/90 hover:bg-blush-100/80 border border-blush-200/80 p-3 text-left transition cursor-pointer">
+            <span class="text-[11px] font-semibold text-warmmuted block">Calories</span>
+            <span class="text-base sm:text-lg font-extrabold text-blush-700 mt-0.5 block">
+              <span id="snapCalories">0</span> <span class="text-[11px] font-bold">kcal</span>
+            </span>
           </button>
 
-          <button
-            type="button"
-            id="quickDayScanBtn"
-            class="px-3 py-2 rounded-xl bg-blush-500 hover:bg-blush-600 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-card"
-            title="Scan Today with AI Companion"
-          >
-            <span>🌷</span>
-            <span class="hidden sm:inline">Day Scan</span>
+          <button type="button" onclick="openView('water')"
+            class="rounded-2xl bg-cookie-50 hover:bg-cookie-100 border border-cookie-200 p-3 text-left transition cursor-pointer">
+            <span class="text-[11px] font-semibold text-warmmuted block">Water</span>
+            <span class="text-base sm:text-lg font-extrabold text-rosewood mt-0.5 block">
+              <span id="snapWater">0</span> / 8 <span class="text-[11px] font-bold">glasses</span>
+            </span>
           </button>
 
-          <button
-            type="button"
-            id="compactMenuBtn"
-            class="px-2.5 py-2 rounded-xl bg-blush-100 hover:bg-blush-200/80 text-blush-700 border border-blush-300/70 text-xs font-bold transition flex items-center gap-1"
-            title="More Sections, Sync & Sign Out"
-            aria-label="More Sections, Sync & Sign Out"
-          >
-            <span>•••</span>
+          <button type="button" onclick="openView('water')"
+            class="rounded-2xl bg-blush-50/90 hover:bg-blush-100/80 border border-blush-200/80 p-3 text-left transition cursor-pointer">
+            <span class="text-[11px] font-semibold text-warmmuted block">Tummy</span>
+            <span id="snapTummy" class="text-xs sm:text-sm font-extrabold text-rosewood mt-1 block truncate">
+              Not Marked
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <!-- CLUTTER-FREE 8-ICON SERVICE GRID (3 cols on compact mobile, 4 cols on sm/desktop) -->
+      <section class="bg-white rounded-3xl p-4 sm:p-6 border border-blush-200/90 shadow-card">
+        <div class="flex items-center justify-between mb-4 px-1">
+          <h2 class="text-sm font-extrabold text-rosewood">What would you like to check?</h2>
+          <span class="text-[11px] font-semibold text-warmmuted">Tap any icon</span>
+        </div>
+
+        <div class="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-4 gap-3.5 sm:gap-5 lg:gap-6">
+          <!-- 1. Meals & Calories -->
+          <button type="button" onclick="openView('meals')" class="hub-tile flex flex-col items-center text-center p-2.5 rounded-2xl hover:bg-blush-50/80 cursor-pointer group">
+            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-blush-100 border border-blush-200 flex items-center justify-center text-2xl sm:text-3xl shadow-sm group-hover:scale-105 transition">
+              🌸
+            </div>
+            <span class="mt-2 text-xs sm:text-[13px] font-bold text-rosewood leading-tight">Meals &amp; Calories</span>
           </button>
 
-          <!-- Compact Dropdown Menu -->
-          <div
-            id="compactMenuDropdown"
-            class="hidden absolute right-0 top-12 w-60 rounded-2xl bg-white border border-blush-200 shadow-soft p-2 z-40 space-y-1 text-xs"
-          >
-            <button type="button" data-nav="tracker" class="nav-btn w-full text-left px-3 py-2 rounded-xl font-semibold flex items-center gap-2">
-              <span>🌸</span><span>Meals &amp; Calories</span>
+          <!-- 2. Water & Tummy -->
+          <button type="button" onclick="openView('water')" class="hub-tile flex flex-col items-center text-center p-2.5 rounded-2xl hover:bg-blush-50/80 cursor-pointer group">
+            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-sky-50 border border-sky-200 flex items-center justify-center text-2xl sm:text-3xl shadow-sm group-hover:scale-105 transition">
+              💧
+            </div>
+            <span class="mt-2 text-xs sm:text-[13px] font-bold text-rosewood leading-tight">Water &amp; Tummy</span>
+          </button>
+
+          <!-- 3. Gentle Movement -->
+          <button type="button" onclick="openView('movement')" class="hub-tile flex flex-col items-center text-center p-2.5 rounded-2xl hover:bg-blush-50/80 cursor-pointer group">
+            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center text-2xl sm:text-3xl shadow-sm group-hover:scale-105 transition">
+              🧘‍♀️
+            </div>
+            <span class="mt-2 text-xs sm:text-[13px] font-bold text-rosewood leading-tight">Gentle Movement</span>
+          </button>
+
+          <!-- 4. Faith & Prayer -->
+          <button type="button" onclick="openView('faith')" class="hub-tile flex flex-col items-center text-center p-2.5 rounded-2xl hover:bg-blush-50/80 cursor-pointer group">
+            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-amber-50 border border-amber-200 flex items-center justify-center text-2xl sm:text-3xl shadow-sm group-hover:scale-105 transition">
+              🌙
+            </div>
+            <span class="mt-2 text-xs sm:text-[13px] font-bold text-rosewood leading-tight">Faith &amp; Prayer</span>
+          </button>
+
+          <!-- 5. Noor AI Scan -->
+          <button type="button" onclick="openView('ai')" class="hub-tile flex flex-col items-center text-center p-2.5 rounded-2xl hover:bg-blush-50/80 cursor-pointer group">
+            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-purple-50 border border-purple-200 flex items-center justify-center text-2xl sm:text-3xl shadow-sm group-hover:scale-105 transition">
+              ✨
+            </div>
+            <span class="mt-2 text-xs sm:text-[13px] font-bold text-rosewood leading-tight">Noor AI Scan</span>
+          </button>
+
+          <!-- 6. Monthly Report -->
+          <button type="button" onclick="openView('report')" class="hub-tile flex flex-col items-center text-center p-2.5 rounded-2xl hover:bg-blush-50/80 cursor-pointer group">
+            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-cookie-100 border border-cookie-300 flex items-center justify-center text-2xl sm:text-3xl shadow-sm group-hover:scale-105 transition">
+              📅
+            </div>
+            <span class="mt-2 text-xs sm:text-[13px] font-bold text-rosewood leading-tight">Monthly Report</span>
+          </button>
+
+          <!-- 7. Food Menu -->
+          <button type="button" onclick="openView('menu')" class="hub-tile flex flex-col items-center text-center p-2.5 rounded-2xl hover:bg-blush-50/80 cursor-pointer group">
+            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-rose-50 border border-rose-200 flex items-center justify-center text-2xl sm:text-3xl shadow-sm group-hover:scale-105 transition">
+              🍓
+            </div>
+            <span class="mt-2 text-xs sm:text-[13px] font-bold text-rosewood leading-tight">Food Menu</span>
+          </button>
+
+          <!-- 8. Account & Sync -->
+          <button type="button" onclick="openView('account')" class="hub-tile flex flex-col items-center text-center p-2.5 rounded-2xl hover:bg-blush-50/80 cursor-pointer group">
+            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-2xl sm:text-3xl shadow-sm group-hover:scale-105 transition">
+              🔐
+            </div>
+            <span class="mt-2 text-xs sm:text-[13px] font-bold text-rosewood leading-tight">Account &amp; Sync</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Gentle Daily Reminder & Quick Wellness Summary Grid -->
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-cookie-50 rounded-3xl p-4 sm:p-5 border border-cookie-200 flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-2xl bg-white border border-cookie-200 flex items-center justify-center text-xl shrink-0">
+            🌷
+          </div>
+          <div class="min-w-0 flex-1">
+            <p class="text-xs font-extrabold text-rosewood">Gentle Daily Tip</p>
+            <p id="dailyTipText" class="text-xs text-warmmuted mt-0.5 leading-relaxed">
+              Pair iron-rich greens or dal with lemon or guava so your body absorbs iron easily and keeps digestion smooth.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-4 sm:p-5 border border-blush-200/90 shadow-card flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <p class="text-xs font-extrabold text-rosewood">Today's Prayer &amp; Movement</p>
+            <p id="homeRoutineSummary" class="text-xs text-warmmuted mt-0.5">
+              0 / 5 Prayers • 0 / 4 Gentle Steps • 0 Dhikr
+            </p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="openView('faith')"
+              class="px-3 py-2 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 text-xs font-bold transition cursor-pointer">
+              🌙 Prayer
             </button>
-            <button type="button" data-nav="movement" class="nav-btn w-full text-left px-3 py-2 rounded-xl font-semibold flex items-center gap-2">
-              <span>🧘‍♀️</span><span>Gentle Movement &amp; Yoga</span>
+            <button type="button" onclick="openView('movement')"
+              class="px-3 py-2 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-900 text-xs font-bold transition cursor-pointer">
+              🧘‍♀️ Move
             </button>
-            <button type="button" data-nav="faith" class="nav-btn w-full text-left px-3 py-2 rounded-xl font-semibold flex items-center gap-2">
-              <span>🌙</span><span>Faith &amp; Reflection</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Sticky Action Card (Inspired by modern mobile apps) -->
+      <div class="fixed bottom-0 inset-x-0 z-20 bg-gradient-to-t from-blush-50 via-blush-50/95 to-transparent pt-3 pb-4 px-4">
+        <div class="w-full max-w-6xl mx-auto rounded-3xl bg-gradient-to-r from-blush-500 to-blush-600 text-white p-3.5 sm:px-5 shadow-float flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <p class="text-xs sm:text-sm font-extrabold truncate">Ready for your gentle daily check?</p>
+            <p class="text-[11px] text-blush-100 truncate">Get instant feedback on today's meals, iron &amp; tummy comfort</p>
+          </div>
+          <button type="button" onclick="openViewAndScanToday()"
+            class="px-4 py-2.5 rounded-2xl bg-white text-blush-600 hover:bg-blush-50 text-xs sm:text-sm font-extrabold shadow-sm transition shrink-0 cursor-pointer">
+            ✨ Today's AI Check
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- ==================== VIEW 1: MEALS & CALORIES ==================== -->
+    <section id="view-meals" class="hidden flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 space-y-4">
+      <!-- Meal Time Selector Pills -->
+      <div class="bg-white rounded-3xl p-4 border border-blush-200 shadow-card space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-rosewood">Meals &amp; Calories</h2>
+            <p class="text-xs text-warmmuted">Select a meal time, tap a quick food, or type anything you ate.</p>
+          </div>
+          <div class="px-3.5 py-1.5 rounded-full bg-blush-100 border border-blush-200 text-xs sm:text-sm font-extrabold text-blush-700">
+            <span id="mealsViewTotalKcal">0</span> kcal
+          </div>
+        </div>
+
+        <div class="grid grid-cols-4 gap-1.5 bg-blush-50 p-1.5 rounded-2xl border border-blush-200/80">
+          <button type="button" id="mealTab-morning" onclick="selectMealTab('morning')" class="meal-tab py-2 rounded-xl text-xs font-bold transition cursor-pointer">Morning</button>
+          <button type="button" id="mealTab-lunch" onclick="selectMealTab('lunch')" class="meal-tab py-2 rounded-xl text-xs font-bold transition cursor-pointer">Lunch</button>
+          <button type="button" id="mealTab-snack" onclick="selectMealTab('snack')" class="meal-tab py-2 rounded-xl text-xs font-bold transition cursor-pointer">Snack</button>
+          <button type="button" id="mealTab-dinner" onclick="selectMealTab('dinner')" class="meal-tab py-2 rounded-xl text-xs font-bold transition cursor-pointer">Dinner</button>
+        </div>
+      </div>
+
+      <!-- Quick-Add Chips + Custom Food Input -->
+      <div class="bg-white rounded-3xl p-4 sm:p-5 border border-blush-200 shadow-card space-y-4">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-warmmuted block mb-2">Tap to add quickly</span>
+          <div id="mealsQuickChips" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <form onsubmit="handleAddMealForm(event)" class="space-y-2.5 pt-2 border-t border-blush-100">
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input type="text" id="customFoodInput" required
+              placeholder="Type food (e.g., Guava, Lal Shak, Dal, Roti, Egg)..."
+              class="flex-1 rounded-2xl bg-blush-50/80 border border-blush-200 focus:bg-white focus:border-blush-400 focus:outline-none px-4 py-2.5 text-sm text-rosewood" />
+            <div class="flex items-center gap-2">
+              <select id="foodQtyMultiplier" aria-label="Portion size"
+                class="rounded-2xl bg-cookie-50 border border-cookie-200 px-3 py-2.5 text-xs font-bold text-rosewood focus:outline-none cursor-pointer">
+                <option value="0.5">0.5x</option>
+                <option value="1" selected>1x</option>
+                <option value="1.5">1.5x</option>
+                <option value="2">2x</option>
+              </select>
+              <button type="submit"
+                class="flex-1 sm:flex-initial px-5 py-2.5 rounded-2xl bg-blush-500 hover:bg-blush-600 text-white text-xs sm:text-sm font-bold shadow-card transition cursor-pointer whitespace-nowrap">
+                + Add Food
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Logged Items for Active Meal -->
+      <div class="bg-white rounded-3xl p-4 sm:p-5 border border-blush-200 shadow-card space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 id="activeMealHeading" class="text-sm font-extrabold text-rosewood">Morning Items</h3>
+          <span id="activeMealKcalBadge" class="text-xs font-bold text-blush-600">0 kcal</span>
+        </div>
+        <div id="activeMealItemsList" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: WATER & TUMMY ==================== -->
+    <section id="view-water" class="hidden flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 space-y-4">
+      <!-- 8-Glass Interactive Water Counter -->
+      <div class="bg-white rounded-3xl p-5 border border-blush-200 shadow-card space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-rosewood">Daily Hydration</h2>
+            <p class="text-xs text-warmmuted">Goal: 8 glasses of water for energy &amp; smooth digestion.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="adjustWater(-1)" aria-label="Remove one glass"
+              class="w-10 h-10 rounded-full bg-blush-50 hover:bg-blush-100 border border-blush-200 text-rosewood font-extrabold text-lg flex items-center justify-center transition cursor-pointer">
+              −
             </button>
-            <button type="button" data-nav="ai" class="nav-btn w-full text-left px-3 py-2 rounded-xl font-semibold flex items-center gap-2">
-              <span>✨</span><span>AI Friend &amp; Day Scan</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-sm font-extrabold text-sky-800">
+              <span id="waterViewCount">0</span> / 8
+            </span>
+            <button type="button" onclick="adjustWater(1)" aria-label="Add one glass"
+              class="w-10 h-10 rounded-full bg-blush-500 hover:bg-blush-600 text-white font-extrabold text-lg flex items-center justify-center shadow-card transition cursor-pointer">
+              +
             </button>
-            <button type="button" data-nav="history" class="nav-btn w-full text-left px-3 py-2 rounded-xl font-semibold flex items-center gap-2">
-              <span>📅</span><span>History &amp; Monthly</span>
+          </div>
+        </div>
+
+        <div id="waterGlassesGrid" class="grid grid-cols-4 sm:grid-cols-8 gap-2"></div>
+      </div>
+
+      <!-- 3-Option Washroom / Digestion Tracker -->
+      <div class="bg-white rounded-3xl p-5 border border-blush-200 shadow-card space-y-3">
+        <div>
+          <h3 class="text-base font-extrabold text-rosewood">Washroom &amp; Tummy Comfort</h3>
+          <p class="text-xs text-warmmuted">Track bowel regularity gently without stress.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <button type="button" id="tummyBtn-cleared" onclick="setTummyStatus('cleared')"
+            class="p-3.5 rounded-2xl border text-left transition cursor-pointer">
+            <span class="text-lg block">🌿</span>
+            <span class="text-xs font-extrabold block mt-1">Cleared Today</span>
+            <span class="text-[11px] opacity-80 block">Felt comfortable &amp; complete</span>
+          </button>
+          <button type="button" id="tummyBtn-little" onclick="setTummyStatus('little')"
+            class="p-3.5 rounded-2xl border text-left transition cursor-pointer">
+            <span class="text-lg block">🌤️</span>
+            <span class="text-xs font-extrabold block mt-1">A Little Bit</span>
+            <span class="text-[11px] opacity-80 block">Partial or light movement</span>
+          </button>
+          <button type="button" id="tummyBtn-not_yet" onclick="setTummyStatus('not_yet')"
+            class="p-3.5 rounded-2xl border text-left transition cursor-pointer">
+            <span class="text-lg block">🌸</span>
+            <span class="text-xs font-extrabold block mt-1">Not Yet</span>
+            <span class="text-[11px] opacity-80 block">Drink warm water &amp; eat fiber</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Daily Wellness Note -->
+      <div class="bg-white rounded-3xl p-5 border border-blush-200 shadow-card space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-extrabold text-rosewood">Daily Wellness Note</h3>
+          <span class="text-[11px] text-warmmuted">Auto-saves as you type</span>
+        </div>
+        <textarea id="wellnessNoteInput" rows="4" oninput="saveWellnessNote(this.value)"
+          placeholder="Write how your stomach, energy, or mood felt today..."
+          class="w-full rounded-2xl bg-blush-50/80 border border-blush-200 focus:bg-white focus:border-blush-400 focus:outline-none p-3.5 text-xs sm:text-sm text-rosewood resize-none"></textarea>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: GENTLE MOVEMENT ==================== -->
+    <section id="view-movement" class="hidden flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 space-y-4">
+      <!-- Visual Breathing & Timer Guide -->
+      <div class="bg-white rounded-3xl p-5 border border-blush-200 shadow-card flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <div id="breathingCircle" class="w-16 h-16 rounded-full bg-gradient-to-br from-blush-200 to-cookie-200 border-2 border-blush-400 flex items-center justify-center text-2xl shrink-0">
+            🧘‍♀️
+          </div>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-rosewood">Gentle Movement &amp; Breathing</h2>
+            <p id="breathingPrompt" class="text-xs text-warmmuted mt-0.5">Light movement stimulates digestion and boosts daily energy.</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <span id="movementTimerDisplay" class="px-3.5 py-2 rounded-2xl bg-blush-50 border border-blush-200 text-sm font-extrabold text-blush-700 font-mono">
+            02:00
+          </span>
+          <button type="button" id="movementTimerBtn" onclick="toggleMovementTimer()"
+            class="px-4 py-2 rounded-2xl bg-blush-500 hover:bg-blush-600 text-white text-xs font-bold shadow-card transition cursor-pointer">
+            Start Calm Timer
+          </button>
+        </div>
+      </div>
+
+      <!-- 4-Step Gentle Checklist -->
+      <div class="bg-white rounded-3xl p-5 border border-blush-200 shadow-card space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-extrabold text-rosewood">Today's 4-Step Gentle Routine</h3>
+          <span id="movementProgressBadge" class="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
+            0 / 4 Done
+          </span>
+        </div>
+        <div id="movementChecklist" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: FAITH & PRAYER ==================== -->
+    <section id="view-faith" class="hidden flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 space-y-4">
+      <!-- 5 Daily Prayers Checklist -->
+      <div class="bg-white rounded-3xl p-5 border border-blush-200 shadow-card space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-rosewood">Five Daily Prayers</h2>
+            <p class="text-xs text-warmmuted">Peaceful pauses throughout your day.</p>
+          </div>
+          <span id="prayerCountBadge" class="text-xs font-bold text-amber-800 bg-amber-50 px-3 py-1 rounded-full border border-amber-200">
+            0 / 5 Prayers
+          </span>
+        </div>
+        <div id="prayerChecklist" class="grid grid-cols-1 sm:grid-cols-5 gap-2"></div>
+      </div>
+
+      <!-- Daily Dhikr Counter -->
+      <div class="bg-white rounded-3xl p-5 border border-blush-200 shadow-card flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h3 class="text-sm font-extrabold text-rosewood">Daily Dhikr Counter</h3>
+          <p class="text-xs text-warmmuted">SubhanAllah • Alhamdulillah • Allahu Akbar</p>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <button type="button" onclick="resetDhikr()"
+            class="px-3 py-2 rounded-2xl bg-blush-50 hover:bg-blush-100 text-warmmuted text-xs font-bold border border-blush-200 transition cursor-pointer">
+            Reset
+          </button>
+          <span id="dhikrCountDisplay" class="px-4 py-2 rounded-2xl bg-amber-50 border border-amber-200 text-base font-extrabold text-amber-900 min-w-[68px] text-center">
+            0
+          </span>
+          <button type="button" onclick="incrementDhikr()"
+            class="px-5 py-2.5 rounded-2xl bg-blush-500 hover:bg-blush-600 text-white text-xs sm:text-sm font-bold shadow-card transition cursor-pointer">
+            + Count
+          </button>
+        </div>
+      </div>
+
+      <!-- Gratitude & Dua Reflection -->
+      <div class="bg-white rounded-3xl p-5 border border-blush-200 shadow-card space-y-2.5">
+        <h3 class="text-sm font-extrabold text-rosewood">Gratitude &amp; Dua Reflection</h3>
+        <textarea id="gratitudeInput" rows="4" oninput="saveGratitudeNote(this.value)"
+          placeholder="Write something you are thankful for today or a quiet dua..."
+          class="w-full rounded-2xl bg-cookie-50/80 border border-cookie-200 focus:bg-white focus:border-blush-400 focus:outline-none p-3.5 text-xs sm:text-sm text-rosewood resize-none"></textarea>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: NOOR AI SCAN ==================== -->
+    <section id="view-ai" class="hidden flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 space-y-4">
+      <!-- 1-Tap Scan Today's Routine -->
+      <div class="bg-gradient-to-br from-blush-100/90 via-white to-cookie-50 rounded-3xl p-5 border border-blush-200 shadow-card space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-blush-600">Noor Wellness Companion</span>
+            <h2 class="text-base sm:text-lg font-extrabold text-rosewood">Today's Routine &amp; Nutrition Check</h2>
+          </div>
+          <button type="button" id="runRoutineScanBtn" onclick="runTodayRoutineScan()"
+            class="px-4 py-2.5 rounded-2xl bg-blush-500 hover:bg-blush-600 text-white text-xs sm:text-sm font-bold shadow-card transition cursor-pointer">
+            ✨ Scan Today's Routine
+          </button>
+        </div>
+        <div id="routineScanOutput" class="rounded-2xl bg-white/95 border border-blush-200 p-4 text-xs sm:text-sm text-rosewood leading-relaxed">
+          Tap <strong>Scan Today's Routine</strong> to get warm, practical feedback on your calories, iron &amp; vitamin C pairing, water intake, and digestion comfort.
+        </div>
+      </div>
+
+      <!-- Ask Noor AI About Any Food -->
+      <div class="bg-white rounded-3xl p-5 border border-blush-200 shadow-card space-y-3">
+        <div>
+          <h3 class="text-sm sm:text-base font-extrabold text-rosewood">Check Any Food (Calories, Iron &amp; Digestion)</h3>
+          <p class="text-xs text-warmmuted">Type any Bengali or English food (e.g., <em>Peyara, Kachu Shak, Papaya, Amloki, Dal</em>).</p>
+        </div>
+        <form onsubmit="handleFoodScanQuery(event)" class="flex gap-2">
+          <input type="text" id="aiFoodQueryInput" required placeholder="Enter a food name to inspect..."
+            class="flex-1 rounded-2xl bg-blush-50/80 border border-blush-200 focus:bg-white focus:border-blush-400 focus:outline-none px-4 py-2.5 text-sm text-rosewood" />
+          <button type="submit" id="aiFoodScanBtn"
+            class="px-4 py-2.5 rounded-2xl bg-rosewood hover:bg-blush-800 text-white text-xs sm:text-sm font-bold transition cursor-pointer shrink-0">
+            Check Food
+          </button>
+        </form>
+        <div id="foodScanOutput" class="hidden rounded-2xl bg-cookie-50 border border-cookie-200 p-4 text-xs sm:text-sm text-rosewood leading-relaxed"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 6: MONTHLY REPORT ==================== -->
+    <section id="view-report" class="hidden flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 space-y-4">
+      <!-- 4 Summary Metrics -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <div class="bg-white rounded-2xl p-3.5 border border-blush-200 shadow-card">
+          <span class="text-[11px] font-semibold text-warmmuted">Avg Calories</span>
+          <p class="text-lg font-extrabold text-blush-700 mt-0.5"><span id="repAvgKcal">0</span> <span class="text-xs">kcal</span></p>
+        </div>
+        <div class="bg-white rounded-2xl p-3.5 border border-blush-200 shadow-card">
+          <span class="text-[11px] font-semibold text-warmmuted">Water Goal (6+)</span>
+          <p class="text-lg font-extrabold text-sky-700 mt-0.5"><span id="repWaterDays">0</span> <span class="text-xs">days</span></p>
+        </div>
+        <div class="bg-white rounded-2xl p-3.5 border border-blush-200 shadow-card">
+          <span class="text-[11px] font-semibold text-warmmuted">Tummy Cleared</span>
+          <p class="text-lg font-extrabold text-emerald-700 mt-0.5"><span id="repTummyDays">0</span> <span class="text-xs">days</span></p>
+        </div>
+        <div class="bg-white rounded-2xl p-3.5 border border-blush-200 shadow-card">
+          <span class="text-[11px] font-semibold text-warmmuted">Active Days</span>
+          <p class="text-lg font-extrabold text-rosewood mt-0.5"><span id="repActiveDays">0</span> <span class="text-xs">days</span></p>
+        </div>
+      </div>
+
+      <!-- Monthly Calendar Grid -->
+      <div class="bg-white rounded-3xl p-4 sm:p-5 border border-blush-200 shadow-card space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-extrabold text-rosewood">Monthly Calendar</h2>
+            <p class="text-xs text-warmmuted">Tap any date to view or update that day.</p>
+          </div>
+          <input type="month" id="reportMonthPicker" onchange="renderMonthlyReport()"
+            class="rounded-full bg-blush-50 border border-blush-200 px-3.5 py-1.5 text-xs font-bold text-rosewood focus:outline-none cursor-pointer" />
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 text-[11px] font-semibold text-warmmuted">
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>Cleared</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>A Little</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-blush-400"></span>Not Yet</span>
+        </div>
+
+        <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-bold text-warmmuted">
+          <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+        </div>
+        <div id="reportCalendarGrid" class="grid grid-cols-7 gap-1.5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 7: FOOD MENU ==================== -->
+    <section id="view-menu" class="hidden flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 space-y-4">
+      <div class="bg-white rounded-3xl p-5 border border-blush-200 shadow-card space-y-4">
+        <div>
+          <h2 class="text-base sm:text-lg font-extrabold text-rosewood">My Saved Food Menu</h2>
+          <p class="text-xs text-warmmuted">Add or edit quick-select foods and calorie counts shown in Meals &amp; Calories.</p>
+        </div>
+
+        <form onsubmit="handleSaveMenuFood(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+          <input type="hidden" id="editMenuIndex" value="-1" />
+          <input type="text" id="menuFoodName" required placeholder="Food name (e.g., Guava, Kachu Shak)"
+            class="sm:col-span-5 rounded-2xl bg-blush-50/80 border border-blush-200 px-3.5 py-2.5 text-xs sm:text-sm text-rosewood focus:bg-white focus:border-blush-400 focus:outline-none" />
+          <input type="number" id="menuFoodKcal" required min="0" max="3000" placeholder="Calories (kcal)"
+            class="sm:col-span-3 rounded-2xl bg-blush-50/80 border border-blush-200 px-3.5 py-2.5 text-xs sm:text-sm font-bold text-rosewood focus:bg-white focus:border-blush-400 focus:outline-none" />
+          <input type="text" id="menuFoodBenefit" placeholder="Short note (e.g., Vitamin C)"
+            class="sm:col-span-4 rounded-2xl bg-blush-50/80 border border-blush-200 px-3.5 py-2.5 text-xs sm:text-sm text-rosewood focus:bg-white focus:border-blush-400 focus:outline-none" />
+          <div class="sm:col-span-12 flex justify-end gap-2 pt-1">
+            <button type="button" id="cancelMenuEditBtn" onclick="resetMenuForm()" class="hidden px-4 py-2 rounded-2xl bg-blush-50 text-warmmuted text-xs font-bold cursor-pointer">
+              Cancel
             </button>
-            <button type="button" data-nav="library" class="nav-btn w-full text-left px-3 py-2 rounded-xl font-semibold flex items-center gap-2">
-              <span>🍓</span><span>Menu, Password &amp; Backup</span>
+            <button type="submit" id="saveMenuFoodBtn" class="px-5 py-2.5 rounded-2xl bg-blush-500 hover:bg-blush-600 text-white text-xs font-bold shadow-card transition cursor-pointer">
+              + Save to Menu
             </button>
-            <div class="border-t border-blush-100 my-1"></div>
-            <button
-              id="dropdownDownloadAppBtn"
-              type="button"
-              class="w-full text-left
+          </div>
+        </form>
+      </div>
+
+      <div class="bg-white rounded-3xl p-5 border border-blush-200 shadow-card space-y-2.5">
+        <h3 class="text-sm font-extrabold text-rosewood">Saved Foods (<span id="menuFoodCount">0</span>)</h3>
+        <div id="menuFoodsList" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 8: ACCOUNT & SYNC ==================== -->
+    <section id="view-account" class="hidden flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 space-y-4">
+      <!-- Change Password -->
+      <div class="bg-white rounded-3xl p-5 border border-blush-200 shadow-card space-y-3">
+        <div>
+          <h2 class="text-base font-extrabold text-rosewood">Personal Password</h2>
+          <p class="text-xs text-warmmuted">Update your private account password anytime.</p>
+        </div>
+        <form onsubmit="handleChangePasswordInSettings(event)" class="flex flex-col sm:flex-row gap-2">
+          <input type="password" id="accountNewPass" required minlength="6" placeholder="New password (min. 6 chars)"
+            class="flex-1 rounded-2xl bg-blush-50/80 border border-blush-200 px-4 py-2.5 text-xs sm:text-sm text-rosewood focus:bg-white focus:border-blush-400 focus:outline-none" />
+          <input type="password" id="accountConfirmPass" required minlength="6" placeholder="Confirm password"
+            class="flex-1 rounded-2xl bg-blush-50/80 border border-blush-200 px-4 py-2.5 text-xs sm:text-sm text-rosewood focus:bg-white focus:border-blush-400 focus:outline-none" />
+          <button type="submit" class="px-4 py-2.5 rounded-2xl bg-blush-500 hover:bg-blush-600 text-white text-xs font-bold shadow-card transition cursor-pointer shrink-0">
+            Update Password
+          </button>
+        </form>
+      </div>
+
+      <!-- Google Sheet Two-Way Cloud Sync -->
+      <div class="bg-white rounded-3xl p-5 border border-blush-200 shadow-card space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base font-extrabold text-rosewood">Google Sheet Cloud Sync</h3>
+            <p class="text-xs text-warmmuted">Paste your Google Apps Script Web App URL for two-way backup across phone &amp; PC.</p>
+          </div>
+          <button type="button" id="syncNowBtn" onclick="syncWithGoogleSheet()"
+            class="px-4 py-2 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-card transition shrink-0 cursor-pointer">
+            🔄 Sync Now
+          </button>
+        </div>
+        <input type="url" id="appsScriptUrlInput" onchange="saveAppsScriptUrl(this.value)"
+          placeholder="https://script.google.com/macros/s/.../exec"
+          class="w-full rounded-2xl bg-blush-50/80 border border-blush-200 px-4 py-2.5 text-xs sm:text-sm text-rosewood focus:bg-white focus:border-blush-400 focus:outline-none" />
+      </div>
+
+      <!-- Optional Gemini API Key for Live AI -->
+      <div class="bg-white rounded-3xl p-5 border border-blush-200 shadow-card space-y-2.5">
+        <div>
+          <h3 class="text-base font-extrabold text-rosewood">Optional Gemini API Key (Live Noor AI)</h3>
+          <p class="text-xs text-warmmuted">Noor AI works offline automatically. Add a Gemini key if you want live cloud AI answers.</p>
+        </div>
+        <input type="password" id="geminiKeyInput" onchange="saveGeminiApiKey(this.value)"
+          placeholder="Paste Gemini API key (stored locally on your device)"
+          class="w-full rounded-2xl bg-blush-50/80 border border-blush-200 px-4 py-2.5 text-xs sm:text-sm text-rosewood focus:bg-white focus:border-blush-400 focus:outline-none" />
+      </div>
+
+      <!-- JSON Backup, App Download & Sign Out -->
+      <div class="bg-white rounded-3xl p-5 border border-blush-200 shadow-card space-y-3">
+        <h3 class="text-base font-extrabold text-rosewood">Backup, Offline App &amp; Session</h3>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="exportJsonBackup()"
+            class="px-4 py-2.5 rounded-2xl bg-blush-50 hover:bg-blush-100 border border-blush-200 text-rosewood text-xs font-bold transition cursor-pointer">
+            📤 Export Backup (.json)
+          </button>
+          <label class="px-4 py-2.5 rounded-2xl bg-blush-50 hover:bg-blush-100 border border-blush-200 text-rosewood text-xs font-bold transition cursor-pointer">
+            📥 Import Backup (.json)
+            <input type="file" accept=".json" onchange="importJsonBackup(event)" class="hidden" />
+          </label>
+          <button type="button" onclick="downloadOfflineAppFile()"
+            class="px-4 py-2.5 rounded-2xl bg-cookie-100 hover:bg-cookie-200 border border-cookie-300 text-rosewood text-xs font-bold transition cursor-pointer">
+            ⬇️ Download App (.html)
+          </button>
+          <button type="button" onclick="handleSignOut()"
+            class="px-4 py-2.5 rounded-2xl bg-rosewood hover:bg-blush-800 text-white text-xs font-bold transition cursor-pointer ml-auto">
+            🚪 Sign Out
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // ==================== CONSTANTS & DEFAULT DATA ====================
+    const STORAGE_KEY = 'afsanas_daily_life_pwa_v1';
+    const AUTHORIZED_EMAIL = 'mim008887@gmail.com';
+    const STARTER_PASSWORD = 'ummah100';
+
+    const DEFAULT_MENU_FOODS = [
+      { name: 'Guava (Peyara)', calories: 70, benefit: 'Rich in Vitamin C & fiber for iron absorption' },
+      { name: 'Papaya (Pepe)', calories: 60, benefit: 'Gentle digestive enzymes & soft fiber' },
+      { name: 'Banana (Kola)', calories: 95, benefit: 'Natural energy & potassium' },
+      { name: 'Lal Shak', calories: 55, benefit: 'Iron-rich leafy greens for hemoglobin' },
+      { name: 'Kachu Shak', calories: 65, benefit: 'High iron & fiber; pair with lemon' },
+      { name: 'Lentil Dal', calories: 115, benefit: 'Plant protein, iron & soluble fiber' },
+      { name: 'Steamed Rice', calories: 180, benefit: 'Everyday energy base' },
+      { name: 'Roti (Whole Wheat)', calories: 110, benefit: 'Wholesome grain fiber for regularity' },
+      { name: 'Boiled Egg', calories: 75, benefit: 'Clean protein & B vitamins' },
+      { name: 'Chicken Curry', calories: 190, benefit: 'Lean protein for strength' },
+      { name: 'Liver (Kolija)', calories: 165, benefit: 'Top iron source for hemoglobin' },
+      { name: 'Lemon Water', calories: 15, benefit: 'Vitamin C boost & hydration' },
+      { name: 'Amloki (Amla)', calories: 25, benefit: 'Concentrated Vitamin C' }
+    ];
+
+    const MOVEMENT_STEPS = [
+      { id: 'walk20', title: '20-Minute Gentle Walk', desc: 'Stimulates natural bowel movement and circulation' },
+      { id: 'catcow', title: 'Cat-Cow Spine Stretch (1 min)', desc: 'Relaxes abdominal tension gently' },
+      { id: 'twist', title: 'Seated Gentle Twist (1 min)', desc: 'Supports digestion and relieves bloating' },
+      { id: 'breathe', title: 'Deep Belly Breathing (2 min)', desc: 'Calms the nervous system and gut' }
+    ];
+
+    const DAILY_PRAYERS = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
+
+    const GENTLE_TIPS = [
+      'Pair iron-rich greens or dal with lemon or guava so your body absorbs iron easily and keeps digestion smooth.',
+      'Drinking 1–2 glasses of warm water right after waking up gently signals your tummy to wake up too.',
+      'Papaya, guava, and whole-wheat roti add soft natural fiber that helps prevent multi-day constipation.',
+      'Avoid tea or coffee right after meals so your body can absorb all the iron from your food.'
+    ];
+
+    // ==================== APPLICATION STATE ====================
+    let state = {
+      isAuthenticated: false,
+      password: STARTER_PASSWORD,
+      appsScriptUrl: '',
+      geminiApiKey: '',
+      menuFoods: JSON.parse(JSON.stringify(DEFAULT_MENU_FOODS)),
+      days: {}
+    };
+
+    let selectedDate = getTodayIso();
+    let currentView = 'home';
+    let activeMealTab = 'morning';
+    let deferredInstallPrompt = null;
+    let movementTimerSeconds = 120;
+    let movementTimerInterval = null;
+
+    function getTodayIso() {
+      const now = new Date();
+      const local = new Date(now.getTime() - now.getTimezoneOffset() * 60000);
+      return local.toISOString().split('T')[0];
+    }
+
+    function loadAppState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            isAuthenticated: Boolean(parsed.isAuthenticated),
+            password: parsed.password || STARTER_PASSWORD,
+            appsScriptUrl: parsed.appsScriptUrl || '',
+            geminiApiKey: parsed.geminiApiKey || '',
+            menuFoods: Array.isArray(parsed.menuFoods) && parsed.menuFoods.length
+              ? parsed.menuFoods
+              : JSON.parse(JSON.stringify(DEFAULT_MENU_FOODS)),
+            days: parsed.days && typeof parsed.days === 'object' ? parsed.days : {}
+          };
+        }
+      } catch (e) {
+        console.error('State load error:', e);
+      }
+    }
+
+    function saveAppState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        updateSyncBadge('Saved Locally', 'emerald');
+      } catch (e) {
+        showToast('Storage full—please export a JSON backup');
+      }
+    }
+
+    function getDayData(dateStr) {
+      if (!state.days[dateStr]) {
+        state.days[dateStr] = {
+          meals: { morning: [], lunch: [], snack: [], dinner: [] },
+          water: 0,
+          tummy: null, // 'cleared' | 'little' | 'not_yet' | null
+          note: '',
+          movement: {},
+          prayers: {},
+          dhikr: 0,
+          gratitude: ''
+        };
+      }
+      const d = state.days[dateStr];
+      if (!d.meals) d.meals = { morning: [], lunch: [], snack: [], dinner: [] };
+      if (!d.movement) d.movement = {};
+      if (!d.prayers) d.prayers = {};
+      return d;
+    }
+
+    // ==================== PWA MANIFEST, SERVICE WORKER & OFFLINE DOWNLOAD ====================
+    function setupPwaSupport() {
+      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="120" fill="#e55f85"/><circle cx="256" cy="256" r="175" fill="#fff7f9"/><text x="256" y="305" font-size="190" text-anchor="middle">🌹</text></svg>`;
+      const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+
+      const manifest = {
+        name: "Afsana's Daily Life",
+        short_name: "Afsana's Life",
+        description: "Personal wellness, meals, hydration, prayer & Noor AI diary.",
+        start_url: './',
+        display: 'standalone',
+        background_color: '#fff7f9',
+        theme_color: '#e55f85',
+        icons: [
+          { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+          { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+        ]
+      };
+
+      const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+      const manifestLink = document.createElement('link');
+      manifestLink.rel = 'manifest';
+      manifestLink.href = URL.createObjectURL(manifestBlob);
+      document.head.appendChild(manifestLink);
+
+      // Register inline Service Worker when served over HTTPS or localhost
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        const swCode = `
+          self.addEventListener('install', (e) => self.skipWaiting());
+          self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+          self.addEventListener('fetch', (e) => {
+            e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
+          });
+        `;
+        const swBlob = new Blob([swCode], { type: 'application/javascript' });
+        navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+      }
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        const card = document.getElementById('nativeInstallCard');
+        if (card) card.classList.remove('hidden');
+      });
+    }
+
+    async function triggerNativePwaInstall() {
+      if (!deferredInstallPrompt) {
+        showToast('Use your browser menu → Add to Home Screen');
+        return;
+      }
+      deferredInstallPrompt.prompt();
+      const choice = await deferredInstallPrompt.userChoice;
+      if (choice.outcome === 'accepted') {
+        showToast("Installing Afsana's Daily Life...");
+        closeInstallModal();
+      }
+      deferredInstallPrompt = null;
+    }
+
+    function downloadOfflineAppFile() {
+      const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Afsanas-Daily-Life-App.html';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('App file downloaded to your device!');
+    }
+
+    function openInstallModal() {
+      document.getElementById('pwaInstallModal').classList.remove('hidden');
+    }
+
+    function closeInstallModal() {
+      document.getElementById('pwaInstallModal').classList.add('hidden');
+    }
+
+    // ==================== AUTHENTICATION & PASSWORD ====================
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('loginEmailInput').value.trim().toLowerCase();
+      const pass = document.getElementById('loginPasswordInput').value;
+      const errEl = document.getElementById('loginErrorMsg');
+
+      if (email !== AUTHORIZED_EMAIL) {
+        errEl.textContent = 'This email address is not authorized for this private journal.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (pass !== state.password) {
+        errEl.textContent = 'Incorrect password. Please try again.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      errEl.classList.add('hidden');
+      state.isAuthenticated = true;
+      saveAppState();
+      enterAuthenticatedApp();
+
+      if (state.password === STARTER_PASSWORD) {
+        document.getElementById('firstTimePasswordModal').classList.remove('hidden');
+      }
+    }
+
+    function handleFirstTimePasswordSave(e) {
+      e.preventDefault();
+      const p1 = document.getElementById('newPersonalPassInput').value;
+      const p2 = document.getElementById('confirmPersonalPassInput').value;
+      const errEl = document.getElementById('firstPassErrorMsg');
+
+      if (p1 !== p2) {
+        errEl.textContent = 'Passwords do not match.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      state.password = p1;
+      saveAppState();
+      if (state.appsScriptUrl) syncWithGoogleSheet();
+      closeFirstTimePasswordModal();
+      showToast('Personal password saved!');
+    }
+
+    function closeFirstTimePasswordModal() {
+      document.getElementById('firstTimePasswordModal').classList.add('hidden');
+    }
+
+    function handleChangePasswordInSettings(e) {
+      e.preventDefault();
+      const p1 = document.getElementById('accountNewPass').value;
+      const p2 = document.getElementById('accountConfirmPass').value;
+      if (p1 !== p2) {
+        showToast('Passwords do not match');
+        return;
+      }
+      state.password = p1;
+      saveAppState();
+      if (state.appsScriptUrl) syncWithGoogleSheet();
+      document.getElementById('accountNewPass').value = '';
+      document.getElementById('accountConfirmPass').value = '';
+      showToast('Password updated!');
+    }
+
+    function handleSignOut() {
+      state.isAuthenticated = false;
+      saveAppState();
+      document.getElementById('mainAppShell').classList.add('hidden');
+      document.getElementById('authGateOverlay').classList.remove('hidden');
+      document.getElementById('loginPasswordInput').value = '';
+      showToast('Signed out safely');
+    }
+
+    function enterAuthenticatedApp() {
+      document.getElementById('authGateOverlay').classList.add('hidden');
+      document.getElementById('mainAppShell').classList.remove('hidden');
+      openView('home');
+    }
+
+    // ==================== NAVIGATION & HEADER ====================
+    const VIEW_TITLES = {
+      home: "Afsana's Daily Life",
+      meals: 'Meals & Calories',
+      water: 'Water & Tummy',
+      movement: 'Gentle Movement',
+      faith: 'Faith & Prayer',
+      ai: 'Noor AI Scan',
+      report: 'Monthly Report',
+      menu: 'Food Menu',
+      account: 'Account & Sync'
+    };
+
+    function openView(viewName) {
+      currentView = viewName;
+      Object.keys(VIEW_TITLES).forEach((key) => {
+        const el = document.getElementById(`view-${key}`);
+        if (el) el.classList.toggle('hidden', key !== viewName);
+      });
+
+      renderHeader();
+
+      if (viewName === 'home') renderHomeHub();
+      if (viewName === 'meals') renderMealsView();
+      if (viewName === 'water') renderWaterView();
+      if (viewName === 'movement') renderMovementView();
+      if (viewName === 'faith') renderFaithView();
+      if (viewName === 'report') renderMonthlyReport();
+      if (viewName === 'menu') renderFoodMenuView();
+      if (viewName === 'account') renderAccountView();
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openViewAndScanToday() {
+      openView('ai');
+      runTodayRoutineScan();
+    }
+
+    function renderHeader() {
+      const leftArea = document.getElementById('headerLeftArea');
+      if (currentView === 'home') {
+        leftArea.innerHTML = `
+          <div class="min-w-0">
+            <span class="font-serif text-base sm:text-lg font-bold text-rosewood block truncate">Afsana's Daily Life</span>
+            <span class="text-[11px] text-warmmuted block truncate">Personal Wellness Journal</span>
+          </div>
+          <div onclick="openView('home')" title="Afsana"
+            class="relative h-12 sm:h-13 w-11 sm:w-12 flex items-center justify-center shrink-0 cursor-pointer bg-transparent border-0 shadow-none">
+            <img
+              src="https://raw.githubusercontent.com/MrPeralal/afsana-s-life/main/Meditating%20Woman%20in%20Pink%20Hijab%20Cutout.png"
+              alt="Afsana"
+              class="h-11 sm:h-12 w-auto object-contain float-slow drop-shadow-[0_8px_10px_rgba(180,75,112,0.28)] select-none bg-transparent"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            />
+            <span class="hidden text-xl float-slow">🧘‍♀️</span>
+          </div>
+        `;
+      } else {
+        leftArea.innerHTML = `
+          <button type="button" onclick="openView('home')"
+            class="px-3 sm:px-3.5 py-2 rounded-full bg-blush-50 hover:bg-blush-100 border border-blush-200 text-rosewood text-xs sm:text-sm font-extrabold flex items-center gap-1.5 transition cursor-pointer shrink-0">
+            <span>←</span>
+            <span>Back to Home</span>
+          </button>
+          <span class="font-serif text-base sm:text-lg font-bold text-rosewood truncate ml-1">${VIEW_TITLES[currentView]}</span>
+          <div onclick="openView('home')" title="Afsana"
+            class="relative h-11 w-10 flex items-center justify-center shrink-0 cursor-pointer bg-transparent border-0 shadow-none">
+            <img
+              src="https://raw.githubusercontent.com/MrPeralal/afsana-s-life/main/Meditating%20Woman%20in%20Pink%20Hijab%20Cutout.png"
+              alt="Afsana"
+              class="h-10 w-auto object-contain float-slow drop-shadow-[0_7px_9px_rgba(180,75,112,0.26)] select-none bg-transparent"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            />
+            <span class="hidden text-lg float-slow">🧘‍♀️</span>
+          </div>
+        `;
+      }
+    }
+
+    // ==================== HOME HUB & DATE CONTROLS ====================
+    function renderHomeHub() {
+      const day = getDayData(selectedDate);
+      document.getElementById('homeDatePicker').value = selectedDate;
+
+      const dateObj = new Date(selectedDate + 'T00:00:00');
+      const formatted = dateObj.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+      document.getElementById('homeDateTitle').textContent = selectedDate === getTodayIso() ? `Today • ${formatted}` : formatted;
+
+      const totalKcal = calculateDayCalories(day);
+      document.getElementById('snapCalories').textContent = totalKcal;
+      document.getElementById('snapWater').textContent = day.water || 0;
+
+      const tummyLabels = {
+        cleared: 'Cleared ✅',
+        little: 'A Little 🌤️',
+        not_yet: 'Not Yet 🌸'
+      };
+      document.getElementById('snapTummy').textContent = tummyLabels[day.tummy] || 'Not Marked';
+
+      const dayIndex = dateObj.getDate() % GENTLE_TIPS.length;
+      document.getElementById('dailyTipText').textContent = GENTLE_TIPS[dayIndex];
+
+      const prayersDone = DAILY_PRAYERS.filter((p) => Boolean(day.prayers?.[p])).length;
+      const moveDone = MOVEMENT_STEPS.filter((s) => Boolean(day.movement?.[s.id])).length;
+      const dhikrCount = Number(day.dhikr) || 0;
+      const summaryEl = document.getElementById('homeRoutineSummary');
+      if (summaryEl) {
+        summaryEl.textContent = `${prayersDone} / 5 Prayers • ${moveDone} / 4 Gentle Steps • ${dhikrCount} Dhikr`;
+      }
+    }
+
+    function changeSelectedDate(delta) {
+      const [y, m, d] = selectedDate.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      dt.setDate(dt.getDate() + delta);
+      selectedDate = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+      openView(currentView);
+    }
+
+    function jumpToToday() {
+      selectedDate = getTodayIso();
+      openView(currentView);
+    }
+
+    function setSelectedDate(val) {
+      if (!val) return;
+      selectedDate = val;
+      openView(currentView);
+    }
+
+    function calculateDayCalories(day) {
+      let sum = 0;
+      ['morning', 'lunch', 'snack', 'dinner'].forEach((m) => {
+        (day.meals[m] || []).forEach((item) => {
+          sum += Number(item.calories) || 0;
+        });
+      });
+      return Math.round(sum);
+    }
+
+    // ==================== VIEW 1: MEALS & CALORIES ====================
+    function selectMealTab(tab) {
+      activeMealTab = tab;
+      renderMealsView();
+    }
+
+    function estimateFoodDetails(rawText) {
+      const clean = rawText.trim();
+      const lower = clean.toLowerCase();
+
+      const savedMatch = state.menuFoods.find((f) => f.name.toLowerCase().includes(lower) || lower.includes(f.name.toLowerCase().split(' ')[0]));
+      if (savedMatch) {
+        return {
+          name: clean.length <= 24 ? savedMatch.name : clean,
+          baseCalories: savedMatch.calories,
+          benefit: savedMatch.benefit
+        };
+      }
+
+      const dictionary = [
+        { keys: ['guava', 'peyara', 'peara'], name: 'Guava (Peyara)', kcal: 70, benefit: 'Rich in Vitamin C & fiber' },
+        { keys: ['papaya', 'pepe'], name: 'Papaya (Pepe)', kcal: 60, benefit: 'Gentle digestive enzymes & fiber' },
+        { keys: ['banana', 'kola'], name: 'Banana (Kola)', kcal: 95, benefit: 'Energy & potassium' },
+        { keys: ['lal shak'], name: 'Lal Shak', kcal: 55, benefit: 'Iron-rich greens for hemoglobin' },
+        { keys: ['kachu shak', 'spinach', 'palong', 'shak'], name: 'Leafy Green Shak', kcal: 60, benefit: 'Iron & fiber; pair with lemon' },
+        { keys: ['dal', 'lentil'], name: 'Lentil Dal', kcal: 115, benefit: 'Plant protein & iron' },
+        { keys: ['rice', 'bhat'], name: 'Steamed Rice', kcal: 180, benefit: 'Steady carbohydrate energy' },
+        { keys: ['roti', 'ruti', 'chapati'], name: 'Roti', kcal: 110, benefit: 'Wholesome grain fiber' },
+        { keys: ['egg', 'dim'], name: 'Egg', kcal: 75, benefit: 'Clean protein & nutrients' },
+        { keys: ['chicken', 'murgi'], name: 'Chicken', kcal: 190, benefit: 'Lean protein source' },
+        { keys: ['liver', 'kolija'], name: 'Liver (Kolija)', kcal: 165, benefit: 'Rich in heme iron' },
+        { keys: ['fish', 'mach'], name: 'Fish', kcal: 155, benefit: 'Light, easy-to-digest protein' },
+        { keys: ['lemon', 'lebu'], name: 'Lemon Water', kcal: 15, benefit: 'Boosts iron absorption' },
+        { keys: ['amla', 'amloki'], name: 'Amloki', kcal: 25, benefit: 'High Vitamin C immunity boost' }
+      ];
+
+      for (const item of dictionary) {
+        if (item.keys.some((k) => lower.includes(k))) {
+          return { name: item.name, baseCalories: item.kcal, benefit: item.benefit };
+        }
+      }
+
+      return {
+        name: clean.charAt(0).toUpperCase() + clean.slice(1),
+        baseCalories: 110,
+        benefit: 'Balanced everyday nourishment'
+      };
+    }
+
+    function renderMealsView() {
+      const day = getDayData(selectedDate);
+      document.getElementById('mealsViewTotalKcal').textContent = calculateDayCalories(day);
+
+      ['morning', 'lunch', 'snack', 'dinner'].forEach((tab) => {
+        const btn = document.getElementById(`mealTab-${tab}`);
+        if (tab === activeMealTab) {
+          btn.className = 'meal-tab py-2 rounded-xl text-xs font-extrabold bg-blush-500 text-white shadow-sm transition cursor-pointer';
+        } else {
+          btn.className = 'meal-tab py-2 rounded-xl text-xs font-bold text-warmmuted hover:text-rosewood transition cursor-pointer';
+        }
+      });
+
+      const chipsBox = document.getElementById('mealsQuickChips');
+      chipsBox.innerHTML = '';
+      state.menuFoods.forEach((food) => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.onclick = () => addMealFoodItem(food.name, food.calories, food.benefit);
+        chip.className = 'px-3 py-1.5 rounded-full bg-blush-50 hover:bg-blush-100 border border-blush-200 text-xs font-semibold text-rosewood transition cursor-pointer';
+        chip.innerHTML = `+ ${escapeHtml(food.name)} <span class="text-blush-600 font-bold">(${food.calories})</span>`;
+        chipsBox.appendChild(chip);
+      });
+
+      const mealNames = { morning: 'Morning', lunch: 'Lunch', snack: 'Snack', dinner: 'Dinner' };
+      const items = day.meals[activeMealTab] || [];
+      const mealKcal = items.reduce((s, it) => s + (Number(it.calories) || 0), 0);
+
+      document.getElementById('activeMealHeading').textContent = `${mealNames[activeMealTab]} Items`;
+      document.getElementById('activeMealKcalBadge').textContent = `${Math.round(mealKcal)} kcal`;
+
+      const listEl = document.getElementById('activeMealItemsList');
+      if (items.length === 0) {
+        listEl.innerHTML = `<p class="text-xs text-warmmuted italic py-3 text-center bg-blush-50/50 rounded-2xl">No items logged for ${mealNames[activeMealTab].toLowerCase()} yet.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = items.map((item) => `
+        <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-blush-50/70 border border-blush-200/80">
+          <div class="min-w-0">
+            <p class="text-xs sm:text-sm font-bold text-rosewood truncate">${escapeHtml(item.name)}</p>
+            <p class="text-[11px] text-warmmuted truncate">${escapeHtml(item.benefit || '')}</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="px-2.5 py-1 rounded-full bg-white border border-blush-200 text-xs font-extrabold text-blush-700">
+              ${Math.round(item.calories)} kcal
+            </span>
+            <button type="button" onclick="deleteMealFoodItem('${item.id}')" aria-label="Delete item"
+              class="w-7 h-7 rounded-full bg-white hover:bg-blush-100 text-warmmuted hover:text-blush-700 text-xs font-bold flex items-center justify-center border border-blush-200 transition cursor-pointer">
+              ✕
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function handleAddMealForm(e) {
+      e.preventDefault();
+      const input = document.getElementById('customFoodInput');
+      const mult = Number(document.getElementById('foodQtyMultiplier').value) || 1;
+      const raw = input.value.trim();
+      if (!raw) return;
+
+      const est = estimateFoodDetails(raw);
+      const label = mult !== 1 ? `${est.name} (${mult}x)` : est.name;
+      addMealFoodItem(label, Math.round(est.baseCalories * mult), est.benefit);
+      input.value = '';
+    }
+
+    function addMealFoodItem(name, calories, benefit) {
+      const day = getDayData(selectedDate);
+      day.meals[activeMealTab].push({
+        id: 'm_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        name,
+        calories: Math.round(Number(calories) || 0),
+        benefit: benefit || ''
+      });
+      saveAppState();
+      renderMealsView();
+      showToast(`Added ${name}`);
+    }
+
+    function deleteMealFoodItem(id) {
+      const day = getDayData(selectedDate);
+      day.meals[activeMealTab] = day.meals[activeMealTab].filter((it) => it.id !== id);
+      saveAppState();
+      renderMealsView();
+      showToast('Removed food item');
+    }
+
+    // ==================== VIEW 2: WATER & TUMMY ====================
+    function renderWaterView() {
+      const day = getDayData(selectedDate);
+      const count = Math.max(0, Math.min(8, Number(day.water) || 0));
+      document.getElementById('waterViewCount').textContent = count;
+
+      const grid = document.getElementById('waterGlassesGrid');
+      grid.innerHTML = '';
+      for (let i = 1; i <= 8; i++) {
+        const filled = i <= count;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => {
+          day.water = i === count ? i - 1 : i;
+          saveAppState();
+          renderWaterView();
+        };
+        btn.className = `py-3 rounded-2xl border flex flex-col items-center justify-center gap-1 transition cursor-pointer ${
+          filled
+            ? 'bg-sky-100 border-sky-300 text-sky-900 font-extrabold shadow-sm'
+            : 'bg-blush-50/60 border-blush-200 text-warmmuted hover:border-sky-300'
+        }`;
+        btn.innerHTML = `<span class="text-lg">${filled ? '💧' : '🥛'}</span><span class="text-[11px] font-bold">Glass ${i}</span>`;
+        grid.appendChild(btn);
+      }
+
+      ['cleared', 'little', 'not_yet'].forEach((status) => {
+        const btn = document.getElementById(`tummyBtn-${status}`);
+        const isSelected = day.tummy === status;
+        btn.className = `p-3.5 rounded-2xl border text-left transition cursor-pointer ${
+          isSelected
+            ? 'bg-blush-500 text-white border-blush-600 shadow-card'
+            : 'bg-blush-50/70 text-rosewood border-blush-200 hover:bg-blush-100/70'
+        }`;
+      });
+
+      document.getElementById('wellnessNoteInput').value = day.note || '';
+    }
+
+    function adjustWater(delta) {
+      const day = getDayData(selectedDate);
+      day.water = Math.max(0, Math.min(8, (Number(day.water) || 0) + delta));
+      saveAppState();
+      renderWaterView();
+    }
+
+    function setTummyStatus(status) {
+      const day = getDayData(selectedDate);
+      day.tummy = day.tummy === status ? null : status;
+      saveAppState();
+      renderWaterView();
+      showToast('Tummy status updated');
+    }
+
+    function saveWellnessNote(val) {
+      const day = getDayData(selectedDate);
+      day.note = val;
+      saveAppState();
+    }
+
+    // ==================== VIEW 3: GENTLE MOVEMENT ====================
+    function renderMovementView() {
+      const day = getDayData(selectedDate);
+      let doneCount = 0;
+
+      const listEl = document.getElementById('movementChecklist');
+      listEl.innerHTML = MOVEMENT_STEPS.map((step) => {
+        const checked = Boolean(day.movement[step.id]);
+        if (checked) doneCount++;
+        return `
+          <label class="flex items-center justify-between gap-3 p-3.5 rounded-2xl border transition cursor-pointer ${
+            checked ? 'bg-emerald-50/80 border-emerald-200' : 'bg-blush-50/60 border-blush-200 hover:bg-blush-100/50'
+          }">
+            <div class="min-w-0">
+              <p class="text-xs sm:text-sm font-bold text-rosewood">${escapeHtml(step.title)}</p>
+              <p class="text-[11px] text-warmmuted">${escapeHtml(step.desc)}</p>
+            </div>
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleMovementStep('${step.id}')"
+              class="w-5 h-5 rounded-lg accent-blush-500 cursor-pointer shrink-0" />
+          </label>
+        `;
+      }).join('');
+
+      document.getElementById('movementProgressBadge').textContent = `${doneCount} / ${MOVEMENT_STEPS.length} Done`;
+    }
+
+    function toggleMovementStep(id) {
+      const day = getDayData(selectedDate);
+      day.movement[id] = !day.movement[id];
+      saveAppState();
+      renderMovementView();
+    }
+
+    function toggleMovementTimer() {
+      const btn = document.getElementById('movementTimerBtn');
+      const circle = document.getElementById('breathingCircle');
+      const prompt = document.getElementById('breathingPrompt');
+
+      if (movementTimerInterval) {
+        clearInterval(movementTimerInterval);
+        movementTimerInterval = null;
+        btn.textContent = 'Start Calm Timer';
+        circle.classList.remove('breathe-active');
+        prompt.textContent = 'Light movement stimulates digestion and boosts daily energy.';
+        return;
+      }
+
+      btn.textContent = 'Pause Timer';
+      circle.classList.add('breathe-active');
+      prompt.textContent = 'Inhale slowly for 4 seconds... Exhale gently for 4 seconds...';
+
+      movementTimerInterval = setInterval(() => {
+        movementTimerSeconds--;
+        if (movementTimerSeconds <= 0) {
+          movementTimerSeconds = 120;
+          clearInterval(movementTimerInterval);
+          movementTimerInterval = null;
+          btn.textContent = 'Start Calm Timer';
+          circle.classList.remove('breathe-active');
+          prompt.textContent = 'Wonderful job! 2 minutes of calm breathing complete.';
+          showToast('2-minute breathing session complete!');
+        }
+        const mins = String(Math.floor(movementTimerSeconds / 60)).padStart(2, '0');
+        const secs = String(movementTimerSeconds % 60).padStart(2, '0');
+        document.getElementById('movementTimerDisplay').textContent = `${mins}:${secs}`;
+      }, 1000);
+    }
+
+    // ==================== VIEW 4: FAITH & PRAYER ====================
+    function renderFaithView() {
+      const day = getDayData(selectedDate);
+      let count = 0;
+
+      const listEl = document.getElementById('prayerChecklist');
+      listEl.innerHTML = DAILY_PRAYERS.map((name) => {
+        const done = Boolean(day.prayers[name]);
+        if (done) count++;
+        return `
+          <button type="button" onclick="togglePrayer('${name}')"
+            class="p-3 rounded-2xl border text-center transition cursor-pointer ${
+              done
+                ? 'bg-amber-100/90 border-amber-300 text-amber-950 font-extrabold shadow-sm'
+                : 'bg-blush-50/70 border-blush-200 text-rosewood font-bold hover:bg-amber-50'
+            }">
+            <span class="text-base block">${done ? '🌙' : '🤍'}</span>
+            <span class="text-xs block mt-1">${name}</span>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('prayerCountBadge').textContent = `${count} / 5 Prayers`;
+      document.getElementById('dhikrCountDisplay').textContent = day.dhikr || 0;
+      document.getElementById('gratitudeInput').value = day.gratitude || '';
+    }
+
+    function togglePrayer(name) {
+      const day = getDayData(selectedDate);
+      day.prayers[name] = !day.prayers[name];
+      saveAppState();
+      renderFaithView();
+    }
+
+    function incrementDhikr() {
+      const day = getDayData(selectedDate);
+      day.dhikr = (Number(day.dhikr) || 0) + 1;
+      saveAppState();
+      renderFaithView();
+    }
+
+    function resetDhikr() {
+      const day = getDayData(selectedDate);
+      day.dhikr = 0;
+      saveAppState();
+      renderFaithView();
+    }
+
+    function saveGratitudeNote(val) {
+      const day = getDayData(selectedDate);
+      day.gratitude = val;
+      saveAppState();
+    }
+
+    // ==================== VIEW 5: NOOR AI SCAN ====================
+    async function runTodayRoutineScan() {
+      const day = getDayData(selectedDate);
+      const outEl = document.getElementById('routineScanOutput');
+      const btn = document.getElementById('runRoutineScanBtn');
+
+      const allFoods = [];
+      ['morning', 'lunch', 'snack', 'dinner'].forEach((m) => {
+        (day.meals[m] || []).forEach((it) => allFoods.push(it.name));
+      });
+      const totalKcal = calculateDayCalories(day);
+      const water = day.water || 0;
+      const tummy = day.tummy || 'not marked';
+
+      if (state.geminiApiKey) {
+        btn.disabled = true;
+        btn.textContent = 'Scanning...';
+        try {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(state.geminiApiKey)}`;
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{
+                parts: [{
+                  text: `You are Noor, Afsana's warm wellness companion. Give a caring, practical 3-sentence summary for today (${selectedDate}). Foods eaten: ${allFoods.join(', ') || 'none yet'}. Total calories: ${totalKcal} kcal. Water: ${water}/8 glasses. Tummy status: ${tummy}. Focus gently on iron/hemoglobin support and regular digestion.`
+                }]
+              }]
+            })
+          });
+          const data = await res.json();
+          const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+          if (reply) {
+            outEl.innerHTML = `<p>${escapeHtml(reply)}</p>`;
+            btn.disabled = false;
+            btn.textContent = "✨ Scan Today's Routine";
+            return;
+          }
+        } catch (e) {}
+        btn.disabled = false;
+        btn.textContent = "✨ Scan Today's Routine";
+      }
+
+      // Smart offline wellness summary
+      const lines = [];
+      if (allFoods.length === 0) {
+        lines.push(`• <strong>Meals:</strong> Nothing logged yet for ${selectedDate}. Even a small banana, guava, or boiled egg is a gentle start.`);
+      } else {
+        lines.push(`• <strong>Nutrition (${totalKcal} kcal):</strong> You logged ${allFoods.join(', ')}. Pairing leafy greens or dal with lemon/guava boosts iron absorption.`);
+      }
+
+      if (water >= 6) {
+        lines.push(`• <strong>Hydration (${water}/8 glasses):</strong> Great job staying hydrated today!`);
+      } else {
+        lines.push(`• <strong>Hydration (${water}/8 glasses):</strong> Try sipping ${8 - water} more glasses of water—hydration softens stool and supports regular bowel movement.`);
+      }
+
+      if (day.tummy === 'cleared') {
+        lines.push(`• <strong>Tummy Comfort:</strong> Wonderful that your digestion felt clear today!`);
+      } else {
+        lines.push(`• <strong>Tummy Comfort:</strong> If bowel movement hasn't happened yet, have a bowl of ripe papaya or guava, warm water, and a 15-minute walk.`);
+      }
+
+      outEl.innerHTML = `<div class="space-y-1.5">${lines.map((l) => `<p>${l}</p>`).join('')}</div>`;
+    }
+
+    async function handleFoodScanQuery(e) {
+      e.preventDefault();
+      const query = document.getElementById('aiFoodQueryInput').value.trim();
+      const outEl = document.getElementById('foodScanOutput');
+      const btn = document.getElementById('aiFoodScanBtn');
+      if (!query) return;
+
+      outEl.classList.remove('hidden');
+
+      if (state.geminiApiKey) {
+        btn.disabled = true;
+        btn.textContent = 'Checking...';
+        try {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(state.geminiApiKey)}`;
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{
+                parts: [{
+                  text: `Briefly explain in 2-3 friendly sentences the calories per serving, iron/vitamin C value, and digestion benefit of "${query}" for a young woman improving hemoglobin and digestion.`
+                }]
+              }]
+            })
+          });
+          const data = await res.json();
+          const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+          if (reply) {
+            outEl.innerHTML = `<p class="font-bold text-rosewood mb-1">${escapeHtml(query)}</p><p>${escapeHtml(reply)}</p>`;
+            btn.disabled = false;
+            btn.textContent = 'Check Food';
+            return;
+          }
+        } catch (err) {}
+        btn.disabled = false;
+        btn.textContent = 'Check Food';
+      }
+
+      const est = estimateFoodDetails(query);
+      outEl.innerHTML = `
+        <p class="font-extrabold text-rosewood">${escapeHtml(est.name)} — ~${est.baseCalories} kcal per serving</p>
+        <p class="mt-1">${escapeHtml(est.benefit)}. Enjoy mindfully alongside plenty of water.</p>
+      `;
+    }
+
+    // ==================== VIEW 6: MONTHLY REPORT ====================
+    function renderMonthlyReport() {
+      const picker = document.getElementById('reportMonthPicker');
+      if (!picker.value) picker.value = selectedDate.slice(0, 7);
+
+      const [year, month] = picker.value.split('-').map(Number);
+      const totalDays = new Date(year, month, 0).getDate();
+      const firstWeekday = new Date(year, month - 1, 1).getDay();
+
+      let activeDays = 0;
+      let totalKcalSum = 0;
+      let waterGoalDays = 0;
+      let tummyClearedDays = 0;
+
+      const grid = document.getElementById('reportCalendarGrid');
+      grid.innerHTML = '';
+
+      for (let i = 0; i < firstWeekday; i++) {
+        const blank = document.createElement('div');
+        blank.className = 'h-14 rounded-2xl bg-blush-50/40';
+        grid.appendChild(blank);
+      }
+
+      for (let d = 1; d <= totalDays; d++) {
+        const dateStr = `${year}-${String(month).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const rec = state.days[dateStr];
+        const kcal = rec ? calculateDayCalories(rec) : 0;
+        const hasActivity = Boolean(rec && (kcal > 0 || (rec.water || 0) > 0 || rec.tummy || (rec.note || '').trim()));
+
+        if (hasActivity) {
+          activeDays++;
+          totalKcalSum += kcal;
+        }
+        if (rec && (rec.water || 0) >= 6) waterGoalDays++;
+        if (rec && rec.tummy === 'cleared') tummyClearedDays++;
+
+        let dotClass = 'bg-transparent';
+        if (rec?.tummy === 'cleared') dotClass = 'bg-emerald-500';
+        else if (rec?.tummy === 'little') dotClass = 'bg-amber-400';
+        else if (rec?.tummy === 'not_yet') dotClass = 'bg-blush-400';
+
+        const cell = document.createElement('button');
+        cell.type = 'button';
+        cell.onclick = () => {
+          selectedDate = dateStr;
+          openView('home');
+        };
+        cell.className = `h-14 rounded-2xl p-1.5 border flex flex-col justify-between text-left transition cursor-pointer ${
+          dateStr === selectedDate
+            ? 'bg-blush-100 border-blush-400'
+            : 'bg-blush-50/60 hover:bg-blush-100/60 border-blush-200/80'
+        }`;
+        cell.innerHTML = `
+          <div class="flex items-center justify-between w-full">
+            <span class="text-[11px] font-extrabold text-rosewood">${d}</span>
+            <span class="w-2 h-2 rounded-full ${dotClass}"></span>
+          </div>
+          <span class="text-[10px] font-bold ${kcal > 0 ? 'text-blush-700' : 'text-warmmuted/50'}">
+            ${kcal > 0 ? kcal : '—'}
+          </span>
+        `;
+        grid.appendChild(cell);
+      }
+
+      document.getElementById('repAvgKcal').textContent = activeDays > 0 ? Math.round(totalKcalSum / activeDays) : 0;
+      document.getElementById('repWaterDays').textContent = waterGoalDays;
+      document.getElementById('repTummyDays').textContent = tummyClearedDays;
+      document.getElementById('repActiveDays').textContent = activeDays;
+    }
+
+    // ==================== VIEW 7: FOOD MENU ====================
+    function renderFoodMenuView() {
+      document.getElementById('menuFoodCount').textContent = state.menuFoods.length;
+      const listEl = document.getElementById('menuFoodsList');
+      listEl.innerHTML = state.menuFoods.map((food, idx) => `
+        <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-blush-50/70 border border-blush-200/80">
+          <div class="min-w-0">
+            <p class="text-xs sm:text-sm font-bold text-rosewood truncate">${escapeHtml(food.name)} <span class="text-blush-600">(${food.calories} kcal)</span></p>
+            <p class="text-[11px] text-warmmuted truncate">${escapeHtml(food.benefit || '')}</p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="editMenuFood(${idx})"
+              class="px-2.5 py-1 rounded-xl bg-white hover:bg-blush-100 border border-blush-200 text-xs font-bold text-rosewood transition cursor-pointer">
+              Edit
+            </button>
+            <button type="button" onclick="deleteMenuFood(${idx})"
+              class="px-2.5 py-1 rounded-xl bg-white hover:bg-blush-100 border border-blush-200 text-xs font-bold text-blush-600 transition cursor-pointer">
+              Delete
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function handleSaveMenuFood(e) {
+      e.preventDefault();
+      const idx = Number(document.getElementById('editMenuIndex').value);
+      const name = document.getElementById('menuFoodName').value.trim();
+      const calories = Math.max(0, Math.round(Number(document.getElementById('menuFoodKcal').value) || 0));
+      const benefit = document.getElementById('menuFoodBenefit').value.trim() || 'Everyday healthy choice';
+      if (!name) return;
+
+      if (idx >= 0 && state.menuFoods[idx]) {
+        state.menuFoods[idx] = { name, calories, benefit };
+        showToast('Food updated in menu');
+      } else {
+        state.menuFoods.unshift({ name, calories, benefit });
+        showToast('Food added to menu');
+      }
+
+      saveAppState();
+      resetMenuForm();
+      renderFoodMenuView();
+    }
+
+    function editMenuFood(idx) {
+      const food = state.menuFoods[idx];
+      if (!food) return;
+      document.getElementById('editMenuIndex').value = idx;
+      document.getElementById('menuFoodName').value = food.name;
+      document.getElementById('menuFoodKcal').value = food.calories;
+      document.getElementById('menuFoodBenefit').value = food.benefit || '';
+      document.getElementById('saveMenuFoodBtn').textContent = 'Update Food';
+      document.getElementById('cancelMenuEditBtn').classList.remove('hidden');
+    }
+
+    function resetMenuForm() {
+      document.getElementById('editMenuIndex').value = '-1';
+      document.getElementById('menuFoodName').value = '';
+      document.getElementById('menuFoodKcal').value = '';
+      document.getElementById('menuFoodBenefit').value = '';
+      document.getElementById('saveMenuFoodBtn').textContent = '+ Save to Menu';
+      document.getElementById('cancelMenuEditBtn').classList.add('hidden');
+    }
+
+    function deleteMenuFood(idx) {
+      state.menuFoods.splice(idx, 1);
+      saveAppState();
+      renderFoodMenuView();
+      showToast('Food removed from menu');
+    }
+
+    // ==================== VIEW 8: ACCOUNT, CLOUD SYNC & BACKUP ====================
+    function renderAccountView() {
+      document.getElementById('appsScriptUrlInput').value = state.appsScriptUrl || '';
+      document.getElementById('geminiKeyInput').value = state.geminiApiKey || '';
+    }
+
+    function saveAppsScriptUrl(val) {
+      state.appsScriptUrl = val.trim();
+      saveAppState();
+      showToast(state.appsScriptUrl ? 'Google Sheet URL saved' : 'Google Sheet URL cleared');
+    }
+
+    function saveGeminiApiKey(val) {
+      state.geminiApiKey = val.trim();
+      saveAppState();
+      showToast(state.geminiApiKey ? 'Gemini API key saved' : 'Gemini API key cleared');
+    }
+
+    async function syncWithGoogleSheet() {
+      if (!state.appsScriptUrl) {
+        showToast('Add your Google Apps Script URL first');
+        return;
+      }
+      const btn = document.getElementById('syncNowBtn');
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Syncing...';
+      }
+      updateSyncBadge('Syncing...', 'amber');
+
+      try {
+        const res = await fetch(state.appsScriptUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'sync',
+            email: AUTHORIZED_EMAIL,
+            password: state.password,
+            menuFoods: state.menuFoods,
+            days: state.days
+          })
+        });
+        const data = await res.json();
+        if (data && data.days) {
+          state.days = { ...data.days, ...state.days };
+          if (data.password) state.password = data.password;
+          saveAppState();
+        }
+        updateSyncBadge('Synced with Sheet', 'emerald');
+        showToast('Synced with Google Sheet!');
+      } catch (err) {
+        updateSyncBadge('Saved Locally', 'emerald');
+        showToast('Cloud sync unreachable—saved safely on device');
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = '🔄 Sync Now';
+        }
+      }
+    }
+
+    function exportJsonBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `afsanas-daily-life-backup-${getTodayIso()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('JSON backup exported');
+    }
+
+    function importJsonBackup(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (parsed && typeof parsed === 'object' && parsed.days) {
+            state.days = parsed.days;
+            if (Array.isArray(parsed.menuFoods) && parsed.menuFoods.length) state.menuFoods = parsed.menuFoods;
+            if (parsed.password) state.password = parsed.password;
+            saveAppState();
+            openView('home');
+            showToast('Backup restored successfully!');
+          } else {
+            showToast('Invalid backup file');
+          }
+        } catch {
+          showToast('Could not read backup file');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // ==================== UTILITIES ====================
+    function updateSyncBadge(text) {
+      const el = document.getElementById('syncStatusText');
+      if (el) el.textContent = text;
+    }
+
+    function showToast(msg) {
+      const banner = document.getElementById('toastBanner');
+      document.getElementById('toastText').textContent = msg;
+      banner.classList.remove('hidden');
+      requestAnimationFrame(() => banner.classList.remove('opacity-0'));
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        banner.classList.add('opacity-0');
+        setTimeout(() => banner.classList.add('hidden'), 200);
+      }, 2200);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function initRosePetals() {
+      const layer = document.getElementById('rosePetalsLayer');
+      if (!layer || layer.children.length > 0) return;
+      const petalCount = 14;
+      for (let i = 0; i < petalCount; i++) {
+        const petal = document.createElement('span');
+        petal.className = 'rose-petal';
+        const size = 10 + (i % 4) * 4;
+        petal.style.width = `${size}px`;
+        petal.style.height = `${Math.round(size * 0.72)}px`;
+        petal.style.left = `${(i * 7.2 + 3) % 98}%`;
+        petal.style.setProperty('--petal-dur', `${13 + (i % 6) * 2.2}s`);
+        petal.style.setProperty('--petal-delay', `${-(i * 1.4)}s`);
+        petal.style.setProperty('--petal-sway', `${i % 2 === 0 ? 38 : -38}px`);
+        petal.style.setProperty('--petal-rot', `${i % 2 === 0 ? 250 : -250}deg`);
+        layer.appendChild(petal);
+      }
+    }
+
+    // ==================== INITIALIZATION ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadAppState();
+      setupPwaSupport();
+      initRosePetals();
+
+      if (state.isAuthenticated) {
+        enterAuthenticatedApp();
+      } else {
+        document.getElementById('authGateOverlay').classList.remove('hidden');
+      }
+    });
+  </script>
+</body>
+</html>
+Analysing
