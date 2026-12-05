@@ -346,11 +346,11 @@
   </div>
 
   <!-- ==================== MAIN APP SHELL ==================== -->
-  <div id="mainAppShell" class="hidden relative z-10 min-h-screen flex flex-col">
+  <div id="mainAppShell" class="hidden relative z-10 min-h-dvh w-full flex flex-col">
 
     <!-- MINIMAL TOP HEADER WITH FLOATING PORTRAIT ON EVERY PAGE -->
     <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-blush-200/80">
-      <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+      <div class="w-full max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-2">
         <!-- Left: Brand or Back Button + Floating Portrait -->
         <div class="flex items-center gap-2 min-w-0">
           <div id="headerLeftArea" class="flex items-center gap-2 min-w-0">
@@ -440,69 +440,69 @@
           <span class="text-[11px] font-semibold text-warmmuted">Tap any icon</span>
         </div>
 
-        <div class="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-4 gap-3.5 sm:gap-5 lg:gap-6">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-5 lg:gap-6">
           <!-- 1. Meals & Calories -->
-          <button type="button" onclick="openView('meals')" class="hub-tile flex flex-col items-center text-center p-2.5 rounded-2xl hover:bg-blush-50/80 cursor-pointer group">
-            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-blush-100 border border-blush-200 flex items-center justify-center text-2xl sm:text-3xl shadow-sm group-hover:scale-105 transition">
+          <button type="button" onclick="openView('meals')" class="hub-tile flex flex-col items-center text-center p-3.5 sm:p-4 rounded-3xl bg-blush-50/45 border border-blush-100 hover:bg-blush-50/90 cursor-pointer group">
+            <div class="w-16 h-16 sm:w-18 sm:h-18 rounded-full bg-blush-100 border border-blush-200 flex items-center justify-center text-2xl sm:text-3xl shadow-sm group-hover:scale-105 transition">
               🌸
             </div>
-            <span class="mt-2 text-xs sm:text-[13px] font-bold text-rosewood leading-tight">Meals &amp; Calories</span>
+            <span class="mt-2.5 text-sm sm:text-sm font-bold text-rosewood leading-snug">Meals &amp; Calories</span>
           </button>
 
           <!-- 2. Water & Tummy -->
-          <button type="button" onclick="openView('water')" class="hub-tile flex flex-col items-center text-center p-2.5 rounded-2xl hover:bg-blush-50/80 cursor-pointer group">
-            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-sky-50 border border-sky-200 flex items-center justify-center text-2xl sm:text-3xl shadow-sm group-hover:scale-105 transition">
+          <button type="button" onclick="openView('water')" class="hub-tile flex flex-col items-center text-center p-3.5 sm:p-4 rounded-3xl bg-blush-50/45 border border-blush-100 hover:bg-blush-50/90 cursor-pointer group">
+            <div class="w-16 h-16 sm:w-18 sm:h-18 rounded-full bg-sky-50 border border-sky-200 flex items-center justify-center text-2xl sm:text-3xl shadow-sm group-hover:scale-105 transition">
               💧
             </div>
-            <span class="mt-2 text-xs sm:text-[13px] font-bold text-rosewood leading-tight">Water &amp; Tummy</span>
+            <span class="mt-2.5 text-sm sm:text-sm font-bold text-rosewood leading-snug">Water &amp; Tummy</span>
           </button>
 
           <!-- 3. Gentle Movement -->
-          <button type="button" onclick="openView('movement')" class="hub-tile flex flex-col items-center text-center p-2.5 rounded-2xl hover:bg-blush-50/80 cursor-pointer group">
-            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center text-2xl sm:text-3xl shadow-sm group-hover:scale-105 transition">
+          <button type="button" onclick="openView('movement')" class="hub-tile flex flex-col items-center text-center p-3.5 sm:p-4 rounded-3xl bg-blush-50/45 border border-blush-100 hover:bg-blush-50/90 cursor-pointer group">
+            <div class="w-16 h-16 sm:w-18 sm:h-18 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center text-2xl sm:text-3xl shadow-sm group-hover:scale-105 transition">
               🧘‍♀️
             </div>
-            <span class="mt-2 text-xs sm:text-[13px] font-bold text-rosewood leading-tight">Gentle Movement</span>
+            <span class="mt-2.5 text-sm sm:text-sm font-bold text-rosewood leading-snug">Gentle Movement</span>
           </button>
 
           <!-- 4. Faith & Prayer -->
-          <button type="button" onclick="openView('faith')" class="hub-tile flex flex-col items-center text-center p-2.5 rounded-2xl hover:bg-blush-50/80 cursor-pointer group">
-            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-amber-50 border border-amber-200 flex items-center justify-center text-2xl sm:text-3xl shadow-sm group-hover:scale-105 transition">
+          <button type="button" onclick="openView('faith')" class="hub-tile flex flex-col items-center text-center p-3.5 sm:p-4 rounded-3xl bg-blush-50/45 border border-blush-100 hover:bg-blush-50/90 cursor-pointer group">
+            <div class="w-16 h-16 sm:w-18 sm:h-18 rounded-full bg-amber-50 border border-amber-200 flex items-center justify-center text-2xl sm:text-3xl shadow-sm group-hover:scale-105 transition">
               🌙
             </div>
-            <span class="mt-2 text-xs sm:text-[13px] font-bold text-rosewood leading-tight">Faith &amp; Prayer</span>
+            <span class="mt-2.5 text-sm sm:text-sm font-bold text-rosewood leading-snug">Faith &amp; Prayer</span>
           </button>
 
           <!-- 5. Noor AI Scan -->
-          <button type="button" onclick="openView('ai')" class="hub-tile flex flex-col items-center text-center p-2.5 rounded-2xl hover:bg-blush-50/80 cursor-pointer group">
-            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-purple-50 border border-purple-200 flex items-center justify-center text-2xl sm:text-3xl shadow-sm group-hover:scale-105 transition">
+          <button type="button" onclick="openView('ai')" class="hub-tile flex flex-col items-center text-center p-3.5 sm:p-4 rounded-3xl bg-blush-50/45 border border-blush-100 hover:bg-blush-50/90 cursor-pointer group">
+            <div class="w-16 h-16 sm:w-18 sm:h-18 rounded-full bg-purple-50 border border-purple-200 flex items-center justify-center text-2xl sm:text-3xl shadow-sm group-hover:scale-105 transition">
               ✨
             </div>
-            <span class="mt-2 text-xs sm:text-[13px] font-bold text-rosewood leading-tight">Noor AI Scan</span>
+            <span class="mt-2.5 text-sm sm:text-sm font-bold text-rosewood leading-snug">Noor AI Scan</span>
           </button>
 
           <!-- 6. Monthly Report -->
-          <button type="button" onclick="openView('report')" class="hub-tile flex flex-col items-center text-center p-2.5 rounded-2xl hover:bg-blush-50/80 cursor-pointer group">
-            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-cookie-100 border border-cookie-300 flex items-center justify-center text-2xl sm:text-3xl shadow-sm group-hover:scale-105 transition">
+          <button type="button" onclick="openView('report')" class="hub-tile flex flex-col items-center text-center p-3.5 sm:p-4 rounded-3xl bg-blush-50/45 border border-blush-100 hover:bg-blush-50/90 cursor-pointer group">
+            <div class="w-16 h-16 sm:w-18 sm:h-18 rounded-full bg-cookie-100 border border-cookie-300 flex items-center justify-center text-2xl sm:text-3xl shadow-sm group-hover:scale-105 transition">
               📅
             </div>
-            <span class="mt-2 text-xs sm:text-[13px] font-bold text-rosewood leading-tight">Monthly Report</span>
+            <span class="mt-2.5 text-sm sm:text-sm font-bold text-rosewood leading-snug">Monthly Report</span>
           </button>
 
           <!-- 7. Food Menu -->
-          <button type="button" onclick="openView('menu')" class="hub-tile flex flex-col items-center text-center p-2.5 rounded-2xl hover:bg-blush-50/80 cursor-pointer group">
-            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-rose-50 border border-rose-200 flex items-center justify-center text-2xl sm:text-3xl shadow-sm group-hover:scale-105 transition">
+          <button type="button" onclick="openView('menu')" class="hub-tile flex flex-col items-center text-center p-3.5 sm:p-4 rounded-3xl bg-blush-50/45 border border-blush-100 hover:bg-blush-50/90 cursor-pointer group">
+            <div class="w-16 h-16 sm:w-18 sm:h-18 rounded-full bg-rose-50 border border-rose-200 flex items-center justify-center text-2xl sm:text-3xl shadow-sm group-hover:scale-105 transition">
               🍓
             </div>
-            <span class="mt-2 text-xs sm:text-[13px] font-bold text-rosewood leading-tight">Food Menu</span>
+            <span class="mt-2.5 text-sm sm:text-sm font-bold text-rosewood leading-snug">Food Menu</span>
           </button>
 
           <!-- 8. Account & Sync -->
-          <button type="button" onclick="openView('account')" class="hub-tile flex flex-col items-center text-center p-2.5 rounded-2xl hover:bg-blush-50/80 cursor-pointer group">
-            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-2xl sm:text-3xl shadow-sm group-hover:scale-105 transition">
+          <button type="button" onclick="openView('account')" class="hub-tile flex flex-col items-center text-center p-3.5 sm:p-4 rounded-3xl bg-blush-50/45 border border-blush-100 hover:bg-blush-50/90 cursor-pointer group">
+            <div class="w-16 h-16 sm:w-18 sm:h-18 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-2xl sm:text-3xl shadow-sm group-hover:scale-105 transition">
               🔐
             </div>
-            <span class="mt-2 text-xs sm:text-[13px] font-bold text-rosewood leading-tight">Account &amp; Sync</span>
+            <span class="mt-2.5 text-sm sm:text-sm font-bold text-rosewood leading-snug">Account &amp; Sync</span>
           </button>
         </div>
       </section>
@@ -1272,39 +1272,39 @@
       const leftArea = document.getElementById('headerLeftArea');
       if (currentView === 'home') {
         leftArea.innerHTML = `
-          <div class="min-w-0">
-            <span class="font-serif text-base sm:text-lg font-bold text-rosewood block truncate">Afsana's Daily Life</span>
-            <span class="text-[11px] text-warmmuted block truncate">Personal Wellness Journal</span>
-          </div>
           <div onclick="openView('home')" title="Afsana"
-            class="relative h-12 sm:h-13 w-11 sm:w-12 flex items-center justify-center shrink-0 cursor-pointer bg-transparent border-0 shadow-none">
+            class="relative h-14 w-12 sm:h-15 sm:w-14 flex items-center justify-center shrink-0 cursor-pointer bg-transparent border-0 shadow-none -my-1">
             <img
               src="https://raw.githubusercontent.com/MrPeralal/afsana-s-life/main/Meditating%20Woman%20in%20Pink%20Hijab%20Cutout.png"
               alt="Afsana"
-              class="h-11 sm:h-12 w-auto object-contain float-slow drop-shadow-[0_8px_10px_rgba(180,75,112,0.28)] select-none bg-transparent"
+              class="h-14 sm:h-15 w-auto object-contain float-slow drop-shadow-[0_8px_12px_rgba(180,75,112,0.3)] select-none bg-transparent"
               onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
             />
-            <span class="hidden text-xl float-slow">🧘‍♀️</span>
+            <span class="hidden text-2xl float-slow">🧘‍♀️</span>
+          </div>
+          <div class="min-w-0">
+            <span class="font-serif text-lg sm:text-xl font-bold text-rosewood block truncate leading-tight">Afsana's Daily Life</span>
+            <span class="text-xs text-warmmuted block truncate">Personal Wellness Journal</span>
           </div>
         `;
       } else {
         leftArea.innerHTML = `
           <button type="button" onclick="openView('home')"
-            class="px-3 sm:px-3.5 py-2 rounded-full bg-blush-50 hover:bg-blush-100 border border-blush-200 text-rosewood text-xs sm:text-sm font-extrabold flex items-center gap-1.5 transition cursor-pointer shrink-0">
+            class="px-3.5 py-2.5 rounded-full bg-blush-50 hover:bg-blush-100 border border-blush-200 text-rosewood text-xs sm:text-sm font-extrabold flex items-center gap-1.5 transition cursor-pointer shrink-0">
             <span>←</span>
-            <span>Back to Home</span>
+            <span>Home</span>
           </button>
-          <span class="font-serif text-base sm:text-lg font-bold text-rosewood truncate ml-1">${VIEW_TITLES[currentView]}</span>
           <div onclick="openView('home')" title="Afsana"
-            class="relative h-11 w-10 flex items-center justify-center shrink-0 cursor-pointer bg-transparent border-0 shadow-none">
+            class="relative h-12 w-10 sm:h-14 sm:w-12 flex items-center justify-center shrink-0 cursor-pointer bg-transparent border-0 shadow-none -my-1">
             <img
               src="https://raw.githubusercontent.com/MrPeralal/afsana-s-life/main/Meditating%20Woman%20in%20Pink%20Hijab%20Cutout.png"
               alt="Afsana"
-              class="h-10 w-auto object-contain float-slow drop-shadow-[0_7px_9px_rgba(180,75,112,0.26)] select-none bg-transparent"
+              class="h-12 sm:h-13 w-auto object-contain float-slow drop-shadow-[0_7px_10px_rgba(180,75,112,0.28)] select-none bg-transparent"
               onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
             />
-            <span class="hidden text-lg float-slow">🧘‍♀️</span>
+            <span class="hidden text-xl float-slow">🧘‍♀️</span>
           </div>
+          <span class="font-serif text-base sm:text-lg font-bold text-rosewood truncate">${VIEW_TITLES[currentView]}</span>
         `;
       }
     }
